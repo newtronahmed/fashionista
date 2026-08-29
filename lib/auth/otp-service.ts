@@ -6,7 +6,8 @@ import { otpChallenges, userAccounts } from "@/lib/db/schema/auth";
 import { getServerEnv } from "@/lib/db/env";
 import { normalizePhone } from "@/lib/phone/e164";
 import { ApiError } from "@/lib/api/errors";
-import { MockOtpProvider } from "./otp-mock";
+import { getOtpProvider } from "./otp-factory";
+import { normalizeOtpEmail } from "./otp-email";
 
 const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_MAX_ATTEMPTS = 5;
@@ -17,9 +18,15 @@ function hashOtp(phoneE164: string, code: string): string {
     .digest("hex");
 }
 
-/** Creates and delivers a rate-limited OTP challenge. */
-export async function requestOtp(rawPhone: string): Promise<{ expiresInSec: number }> {
+/** Creates and delivers a rate-limited OTP challenge (mock log or Resend email). */
+export async function requestOtp(
+  rawPhone: string,
+  rawEmail?: string,
+): Promise<{ expiresInSec: number }> {
+  const env = getServerEnv();
   const phoneE164 = normalizePhone(rawPhone);
+  const email = normalizeOtpEmail(rawEmail, env.OTP_PROVIDER === "resend");
+
   const recent = await db.query.otpChallenges.findFirst({
     where: and(
       eq(otpChallenges.phoneE164, phoneE164),
@@ -35,13 +42,23 @@ export async function requestOtp(rawPhone: string): Promise<{ expiresInSec: numb
     codeHash: hashOtp(phoneE164, code),
     expiresAt: new Date(Date.now() + OTP_TTL_MS),
   });
-  await new MockOtpProvider().send({ phoneE164, code, expiresInMinutes: 10 });
+  await getOtpProvider().send({
+    phoneE164,
+    code,
+    expiresInMinutes: 10,
+    email,
+  });
   return { expiresInSec: OTP_TTL_MS / 1000 };
 }
 
-/** Verifies an OTP once and returns the existing or newly created user. */
-export async function verifyOtp(rawPhone: string, code: string) {
+/**
+ * Verifies an OTP once and returns the existing or newly created user.
+ * When email is supplied, attaches it to the account if unset or already matching.
+ */
+export async function verifyOtp(rawPhone: string, code: string, rawEmail?: string) {
   const phoneE164 = normalizePhone(rawPhone);
+  const email = normalizeOtpEmail(rawEmail, false);
+
   const challenge = await db.query.otpChallenges.findFirst({
     where: and(
       eq(otpChallenges.phoneE164, phoneE164),
@@ -69,11 +86,47 @@ export async function verifyOtp(rawPhone: string, code: string) {
       .update(otpChallenges)
       .set({ consumedAt: new Date() })
       .where(eq(otpChallenges.id, challenge.id));
-    const existing = await tx.query.userAccounts.findFirst({
+
+    let existing = await tx.query.userAccounts.findFirst({
       where: eq(userAccounts.phoneE164, phoneE164),
     });
-    if (existing) return existing;
-    const [created] = await tx.insert(userAccounts).values({ phoneE164 }).returning();
-    return created;
+
+    if (!existing) {
+      const [created] = await tx
+        .insert(userAccounts)
+        .values({ phoneE164, email: email ?? null })
+        .returning();
+      return created;
+    }
+
+    if (email) {
+      if (existing.email && existing.email.toLowerCase() !== email) {
+        throw new ApiError(
+          409,
+          "EMAIL_CONFLICT",
+          "This phone is already linked to a different email.",
+        );
+      }
+      if (!existing.email) {
+        const conflict = await tx.query.userAccounts.findFirst({
+          where: eq(userAccounts.email, email),
+        });
+        if (conflict && conflict.id !== existing.id) {
+          throw new ApiError(
+            409,
+            "EMAIL_IN_USE",
+            "That email is already used by another account.",
+          );
+        }
+        const [updated] = await tx
+          .update(userAccounts)
+          .set({ email, updatedAt: new Date() })
+          .where(eq(userAccounts.id, existing.id))
+          .returning();
+        existing = updated;
+      }
+    }
+
+    return existing;
   });
 }

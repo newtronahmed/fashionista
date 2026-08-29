@@ -19,8 +19,9 @@ The equivalent pnpm workflow is `pnpm install`, `pnpm db:migrate`, then
 `pnpm dev`.
 
 Open <http://localhost:3000>. With `OTP_PROVIDER=mock`, one-time codes appear
-only in the server terminal (masked phone). Never use the mock provider in
-production.
+only in the server terminal (masked phone). Phone remains the account identity;
+OTP delivery is email via Resend when `OTP_PROVIDER=resend`. Never use the mock
+provider in production (boot fails if `NODE_ENV=production` and provider is mock).
 
 ## PWA installability
 
@@ -41,6 +42,10 @@ Measurement share approvals and contact import require online connectivity.
 
 | Variable | Purpose |
 |----------|---------|
+| `OTP_PROVIDER` | `mock` (local log) or `resend` (email OTP). Production must use `resend`. |
+| `RESEND_API_KEY` | Resend API key; required when `OTP_PROVIDER=resend` |
+| `RESEND_FROM_EMAIL` | Verified sender, e.g. `StitchDesk <onboarding@yourdomain.com>` |
+| `NEXT_PUBLIC_OTP_DELIVERY` | Optional UI hint: `email` or `log` |
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | Web Push; omit for mock-friendly local notifications |
 | `S3_ENDPOINT` | Optional for AWS S3. Required for MinIO / R2 / Spaces API base URL |
 | `S3_REGION` | Bucket region (e.g. `eu-north-1`) |

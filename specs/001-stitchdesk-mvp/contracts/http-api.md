@@ -12,22 +12,30 @@ Errors: `{ "error": { "code": string, "message": string } }` with 4xx/5xx.
 ## Auth
 
 ### POST /auth/otp/request
-Request OTP SMS.
+Request an OTP challenge. Phone is the account identity. Delivery is mock (server
+log) or Resend email depending on `OTP_PROVIDER`.
 
 ```json
-{ "phoneE164": "+233501234567" }
+{ "phoneE164": "+233501234567", "email": "ama@example.com" }
 ```
 
+`email` is required when `OTP_PROVIDER=resend`; optional for `mock`.
+
 **200**: `{ "ok": true, "expiresInSec": 600 }` (no code in response)  
-**429**: rate limited
+**400**: `EMAIL_REQUIRED` / `INVALID_EMAIL`  
+**429**: rate limited (`OTP_RATE_LIMITED`)  
+**502**: `OTP_DELIVERY_FAILED` (Resend send failure)
 
 ### POST /auth/otp/verify
 ```json
-{ "phoneE164": "+233501234567", "code": "123456" }
+{ "phoneE164": "+233501234567", "code": "123456", "email": "ama@example.com" }
 ```
 
+Optional `email` may be stored on the user when unset (unique constraint applies).
+
 **200**: `{ "user": UserSummary, "onboardingComplete": boolean }` + Set-Cookie  
-**401**: invalid/expired code
+**401**: invalid/expired code  
+**409**: `EMAIL_CONFLICT` / `EMAIL_IN_USE`
 
 ### POST /auth/logout
 **204**
