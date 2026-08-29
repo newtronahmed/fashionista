@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, inArray, isNull, lt, ne, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, lt, sql } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import { db } from "@/lib/db/client";
 import {
@@ -7,7 +7,6 @@ import {
   notifications,
   pushSubscriptions,
 } from "@/lib/db/schema/notifications";
-import { orders } from "@/lib/db/schema/orders";
 import { sendWebPush } from "@/lib/notifications/web-push";
 
 export type NotificationCategory =
@@ -68,11 +67,15 @@ export async function createNotification(input: CreateNotificationInput) {
       .where(eq(pushSubscriptions.userId, input.userId));
     await Promise.all(
       subscriptions.map(async (subscription) => {
-        await sendWebPush(subscription, {
+        const result = await sendWebPush(subscription, {
           title: input.title,
           body: input.body,
           data: { entityType: input.entityType, entityId: input.entityId },
         });
+        // Prune dead subscriptions so future sends stop hitting stale endpoints.
+        if (result.mocked === false && result.gone) {
+          await deletePushSubscription(input.userId, subscription.endpoint);
+        }
       }),
     );
   }
@@ -158,41 +161,4 @@ export async function countUnreadNotifications(userId: string) {
     .from(notifications)
     .where(and(eq(notifications.userId, userId), isNull(notifications.readAt)));
   return row?.count ?? 0;
-}
-
-/** Finds overdue active orders and emits reminder notifications once per day window. */
-export async function emitOverdueReminders(designerUserId: string) {
-  const today = new Date().toISOString().slice(0, 10);
-  const overdueOrders = await db
-    .select()
-    .from(orders)
-    .where(
-      and(
-        eq(orders.designerUserId, designerUserId),
-        isNull(orders.deletedAt),
-        lt(orders.dueDate, today),
-        ne(orders.stage, "delivered"),
-      ),
-    )
-    .limit(50);
-
-  const created = [];
-  for (const order of overdueOrders) {
-    created.push(
-      await createNotification({
-        userId: designerUserId,
-        category: "reminder",
-        title: "Order overdue",
-        body: `${order.description} was due ${order.dueDate}.`,
-        entityType: "order",
-        entityId: order.id,
-      }),
-    );
-  }
-  return created;
-}
-
-/** Convenience helper used by emitters for batch fan-out. */
-export async function createNotifications(inputs: CreateNotificationInput[]) {
-  return Promise.all(inputs.map((input) => createNotification(input)));
 }

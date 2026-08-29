@@ -1,9 +1,10 @@
 import "server-only";
-import { and, desc, eq, inArray, ne, notInArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, notInArray, sql } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import { db } from "@/lib/db/client";
 import { profiles, userAccounts } from "@/lib/db/schema/auth";
 import { mediaAssets } from "@/lib/db/schema/media";
+import { notificationPreferences } from "@/lib/db/schema/notifications";
 import {
   follows,
   postComments,
@@ -12,6 +13,7 @@ import {
   socialPosts,
 } from "@/lib/db/schema/social";
 import { withReadUrls } from "@/lib/media/signed-url";
+import { canViewProfile } from "@/lib/domain/social-visibility";
 
 export type CreatePostInput = {
   caption: string;
@@ -50,22 +52,27 @@ export async function getFeed(
   limit = 30,
   offset = 0,
 ) {
-  const followed = await db
-    .select({ id: follows.followingUserId })
-    .from(follows)
-    .where(eq(follows.followerUserId, viewerUserId));
+  const [followed, privateProfiles] = await Promise.all([
+    db
+      .select({ id: follows.followingUserId })
+      .from(follows)
+      .where(eq(follows.followerUserId, viewerUserId)),
+    db
+      .select({ userId: notificationPreferences.userId })
+      .from(notificationPreferences)
+      .where(eq(notificationPreferences.profilePublic, false)),
+  ]);
   const followedIds = followed.map((row) => row.id);
+  const privateIds = privateProfiles.map((row) => row.userId);
+
+  // Private accounts stay out of the suggested feed unless the viewer follows them.
+  const suggestedExcluded = [...new Set([viewerUserId, ...followedIds, ...privateIds])];
   const authorFilter =
     mode === "following"
       ? followedIds.length
         ? inArray(socialPosts.authorUserId, followedIds)
         : sql`false`
-      : followedIds.length
-        ? and(
-            ne(socialPosts.authorUserId, viewerUserId),
-            notInArray(socialPosts.authorUserId, followedIds),
-          )
-        : ne(socialPosts.authorUserId, viewerUserId);
+      : notInArray(socialPosts.authorUserId, suggestedExcluded);
 
   const posts = await db
     .select({
@@ -100,39 +107,54 @@ export async function getPublicProfile(viewerUserId: string, userId: string) {
     .limit(1);
   if (!account) throw new ApiError(404, "USER_NOT_FOUND", "Profile not found.");
 
-  const [[followerCount], [followingCount], isFollowing, posts] = await Promise.all([
-    db
-      .select({ count: sql<number>`count(*)::int` })
-      .from(follows)
-      .where(eq(follows.followingUserId, userId)),
-    db
-      .select({ count: sql<number>`count(*)::int` })
-      .from(follows)
-      .where(eq(follows.followerUserId, userId)),
-    db.query.follows.findFirst({
-      where: and(
-        eq(follows.followerUserId, viewerUserId),
-        eq(follows.followingUserId, userId),
-      ),
-    }),
-    db
-      .select({
-        post: socialPosts,
-        displayName: profiles.displayName,
-        businessName: profiles.businessName,
-      })
-      .from(socialPosts)
-      .leftJoin(profiles, eq(profiles.userId, socialPosts.authorUserId))
-      .where(eq(socialPosts.authorUserId, userId))
-      .orderBy(desc(socialPosts.createdAt))
-      .limit(30),
-  ]);
+  const [[followerCount], [followingCount], isFollowing, posts, preferences] =
+    await Promise.all([
+      db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(follows)
+        .where(eq(follows.followingUserId, userId)),
+      db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(follows)
+        .where(eq(follows.followerUserId, userId)),
+      db.query.follows.findFirst({
+        where: and(
+          eq(follows.followerUserId, viewerUserId),
+          eq(follows.followingUserId, userId),
+        ),
+      }),
+      db
+        .select({
+          post: socialPosts,
+          displayName: profiles.displayName,
+          businessName: profiles.businessName,
+        })
+        .from(socialPosts)
+        .leftJoin(profiles, eq(profiles.userId, socialPosts.authorUserId))
+        .where(eq(socialPosts.authorUserId, userId))
+        .orderBy(desc(socialPosts.createdAt))
+        .limit(30),
+      db.query.notificationPreferences.findFirst({
+        where: eq(notificationPreferences.userId, userId),
+      }),
+    ]);
+
+  const isFollowingViewer = Boolean(isFollowing);
+  if (
+    !canViewProfile({
+      profilePublic: preferences?.profilePublic ?? true,
+      isOwner: viewerUserId === userId,
+      isFollowing: isFollowingViewer,
+    })
+  ) {
+    throw new ApiError(403, "PROFILE_PRIVATE", "This profile is private.");
+  }
 
   return {
     profile: account,
     followerCount: followerCount?.count ?? 0,
     followingCount: followingCount?.count ?? 0,
-    isFollowing: Boolean(isFollowing),
+    isFollowing: isFollowingViewer,
     posts: await enrichPosts(viewerUserId, posts),
   };
 }

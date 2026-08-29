@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { compressImage } from "@/lib/media/compress";
+import { confirmUpload } from "@/lib/media/confirm-upload";
 import { formatS3PutError } from "@/lib/media/s3-put-error";
 
 type Photo = {
@@ -63,6 +64,7 @@ export function OrderPhotos({
           throw new Error(await formatS3PutError(put));
         }
       }
+      await confirmUpload(data.assetId);
       const next = [...assetIds, data.assetId];
       setAssetIds(next);
       onAssetsChange?.(next);

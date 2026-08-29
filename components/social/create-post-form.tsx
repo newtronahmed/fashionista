@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { compressImage } from "@/lib/media/compress";
+import { confirmUpload } from "@/lib/media/confirm-upload";
 import { formatS3PutError } from "@/lib/media/s3-put-error";
 
 /** Creates a social post, optionally attributed to a completed order. */
@@ -51,6 +52,7 @@ export function CreatePostForm({ orderId }: { orderId?: string }) {
             throw new Error(await formatS3PutError(put));
           }
         }
+        await confirmUpload(data.assetId);
         photoAssetIds.push(data.assetId);
       }
       const response = await fetch("/api/v1/posts", {

@@ -42,14 +42,16 @@ export async function listOrders(
     query?: string;
     limit?: number;
     offset?: number;
+    all?: boolean;
   } = {},
 ) {
   const limit = filters.limit ?? 50;
   const offset = filters.offset ?? 0;
-  const rows = await db
+  const rows = db
     .select({ order: orders, customerName: customers.fullName })
     .from(orders)
-    .innerJoin(customers, eq(customers.id, orders.customerId))
+    // LEFT JOIN keeps historical orders visible after their customer is soft-deleted.
+    .leftJoin(customers, eq(customers.id, orders.customerId))
     .where(
       and(
         eq(orders.designerUserId, designerUserId),
@@ -63,14 +65,15 @@ export async function listOrders(
           : undefined,
       ),
     )
-    .orderBy(desc(orders.updatedAt))
-    .limit(limit)
-    .offset(offset);
-  const amounts = await paymentAmounts(rows.map(({ order }) => order.id));
-  return rows
+    .orderBy(desc(orders.updatedAt));
+  // Exports want every matching row; list views paginate.
+  const paged = filters.all ? rows : rows.limit(limit).offset(offset);
+  const resolved = await paged;
+  const amounts = await paymentAmounts(resolved.map(({ order }) => order.id));
+  return resolved
     .map(({ order, customerName }) => ({
       ...order,
-      customerName,
+      customerName: customerName ?? "Former customer",
       overdue: isOverdue(order.dueDate, order.stage),
       ...calculateFinancials(
         order.totalPriceMinor,
@@ -93,7 +96,8 @@ export async function getOrder(designerUserId: string, id: string) {
   const row = await db
     .select({ order: orders, customerName: customers.fullName })
     .from(orders)
-    .innerJoin(customers, eq(customers.id, orders.customerId))
+    // LEFT JOIN keeps the detail page reachable after the customer is soft-deleted.
+    .leftJoin(customers, eq(customers.id, orders.customerId))
     .where(
       and(
         eq(orders.id, id),
@@ -119,7 +123,7 @@ export async function getOrder(designerUserId: string, id: string) {
   const { order, customerName } = row[0];
   return {
     ...order,
-    customerName,
+    customerName: customerName ?? "Former customer",
     overdue: isOverdue(order.dueDate, order.stage),
     events,
     payments: paymentRows,

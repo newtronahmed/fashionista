@@ -1,5 +1,5 @@
 import "server-only";
-import webpush from "web-push";
+import webpush, { WebPushError } from "web-push";
 import { getServerEnv } from "@/lib/db/env";
 
 type PushSubscriptionRow = {
@@ -12,6 +12,10 @@ type PushPayload = {
   body: string;
   data?: Record<string, unknown>;
 };
+
+export type SendWebPushResult =
+  | { mocked: true }
+  | { mocked: false; failed: boolean; gone: boolean };
 
 let configured = false;
 
@@ -27,13 +31,18 @@ function ensureVapid() {
 /**
  * Sends a Web Push payload when VAPID keys are configured.
  * Without keys, logs a mock success so local/dev remains usable.
+ * Returns `gone` when the push service reports the subscription is dead
+ * (404/410), so callers can prune it.
  */
-export async function sendWebPush(subscription: PushSubscriptionRow, payload: PushPayload) {
+export async function sendWebPush(
+  subscription: PushSubscriptionRow,
+  payload: PushPayload,
+): Promise<SendWebPushResult> {
   if (!ensureVapid()) {
     if (process.env.NODE_ENV !== "production") {
       console.info("[web-push:mock]", payload.title);
     }
-    return { mocked: true as const };
+    return { mocked: true };
   }
   try {
     await webpush.sendNotification(
@@ -43,12 +52,15 @@ export async function sendWebPush(subscription: PushSubscriptionRow, payload: Pu
       },
       JSON.stringify(payload),
     );
-    return { mocked: false as const };
+    return { mocked: false, failed: false, gone: false };
   } catch (error) {
     if (process.env.NODE_ENV !== "production") {
       console.warn("[web-push:failed]", error instanceof Error ? error.message : "unknown");
     }
-    return { mocked: false as const, failed: true as const };
+    const gone =
+      error instanceof WebPushError &&
+      (error.statusCode === 404 || error.statusCode === 410);
+    return { mocked: false, failed: true, gone };
   }
 }
 

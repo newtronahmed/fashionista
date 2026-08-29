@@ -1,19 +1,26 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { PutObjectCommand, GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { and, eq } from "drizzle-orm";
+import {
+  DeleteObjectCommand,
+  GetObjectCommand,
+  HeadObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { ApiError } from "@/lib/api/errors";
 import { db } from "@/lib/db/client";
 import { getS3Config, getServerEnv, isS3Configured, type S3Config } from "@/lib/db/env";
 import { mediaAssets } from "@/lib/db/schema/media";
 import {
+  ALLOWED_CONTENT_TYPES,
   MAX_UPLOAD_BYTES,
   READ_URL_TTL_SEC,
   resolveMediaMode,
+  uploadViolation,
   UPLOAD_URL_TTL_SEC,
 } from "@/lib/media/media-mode";
-
-const ALLOWED_CONTENT_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 let cachedClient: { key: string; client: S3Client } | null = null;
 
@@ -143,4 +150,59 @@ export async function withReadUrls<T extends { storageKey: string }>(
       url: await createReadUrl(asset.storageKey),
     })),
   );
+}
+
+/**
+ * Verifies a completed upload against server-side size/type rules and the
+ * owner's asset row. In mock mode (no object storage) verification passes
+ * trivially. Violations delete the object and its row so bad uploads cannot
+ * linger in the bucket or the database.
+ */
+export async function verifyUpload(ownerUserId: string, assetId: string) {
+  const asset = await db.query.mediaAssets.findFirst({
+    where: and(eq(mediaAssets.id, assetId), eq(mediaAssets.ownerUserId, ownerUserId)),
+  });
+  if (!asset) throw new ApiError(404, "MEDIA_NOT_FOUND", "Media asset not found.");
+
+  const env = getServerEnv();
+  const mode = resolveMediaMode({ configured: isS3Configured(env), nodeEnv: env.NODE_ENV });
+  if (mode === "mock") {
+    return { ok: true, mock: true as const, size: null };
+  }
+  if (mode === "fail") {
+    throw new ApiError(503, "MEDIA_NOT_CONFIGURED", "Media storage is not configured.");
+  }
+
+  const config = getS3Config(env)!;
+  const client = getS3Client(config);
+  let head;
+  try {
+    head = await client.send(
+      new HeadObjectCommand({ Bucket: config.bucket, Key: asset.storageKey }),
+    );
+  } catch {
+    // Object never landed (aborted upload): drop the row and report cleanly.
+    await db.delete(mediaAssets).where(eq(mediaAssets.id, assetId));
+    throw new ApiError(409, "MEDIA_NOT_UPLOADED", "The upload did not complete. Try again.");
+  }
+
+  const violation = uploadViolation({
+    size: head.ContentLength ?? null,
+    contentType: asset.contentType,
+  });
+  if (violation) {
+    await Promise.all([
+      client.send(
+        new DeleteObjectCommand({ Bucket: config.bucket, Key: asset.storageKey }),
+      ),
+      db.delete(mediaAssets).where(eq(mediaAssets.id, assetId)),
+    ]);
+    const reason =
+      violation === "too_large"
+        ? "The uploaded image exceeds the size limit."
+        : "The uploaded file is not an allowed image type.";
+    throw new ApiError(400, "MEDIA_REJECTED", reason);
+  }
+
+  return { ok: true, mock: false as const, size: head.ContentLength ?? null };
 }

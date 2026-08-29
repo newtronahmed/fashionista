@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { toApiError } from "./errors";
+import { logger } from "@/lib/observability/logger";
 
 /** Returns a JSON success response. */
 export function jsonOk<T>(data: T, status = 200): NextResponse<T> {
@@ -10,7 +11,10 @@ export function jsonOk<T>(data: T, status = 200): NextResponse<T> {
 export function jsonError(error: unknown): NextResponse {
   const safe = toApiError(error);
   if (safe.status >= 500) {
-    console.error("[api]", safe.code, error);
+    logger.error("api request failed", {
+      code: safe.code,
+      detail: error instanceof Error ? error.message : String(error),
+    });
   }
   return NextResponse.json(
     { error: { code: safe.code, message: safe.message } },

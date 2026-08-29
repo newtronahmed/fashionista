@@ -1,27 +1,36 @@
 import { requireRole } from "@/lib/auth/guards";
 import { listOrders } from "@/lib/db/queries/orders";
 import { jsonError } from "@/lib/api/json";
+import { toCsv } from "@/lib/export/csv";
 
-/** Downloads designer-owned orders as CSV. */
+/** Downloads designer-owned orders as CSV (no pagination truncation). */
 export async function GET() {
   try {
     const user = await requireRole("designer");
-    const items = await listOrders(user.id);
-    const header =
-      "id,customerName,description,stage,dueDate,totalPriceMinor,amountPaidMinor,balanceDueMinor";
-    const rows = items.map((item) =>
+    const items = await listOrders(user.id, { all: true });
+    const body = toCsv(
       [
+        "id",
+        "customerName",
+        "description",
+        "stage",
+        "dueDate",
+        "totalPriceMinor",
+        "amountPaidMinor",
+        "balanceDueMinor",
+      ],
+      items.map((item) => [
         item.id,
-        csv(item.customerName),
-        csv(item.description),
+        item.customerName,
+        item.description,
         item.stage,
         item.dueDate,
         item.totalPriceMinor,
         item.amountPaidMinor,
         item.balanceDueMinor,
-      ].join(","),
+      ]),
     );
-    return new Response([header, ...rows].join("\n"), {
+    return new Response(body, {
       headers: {
         "content-type": "text/csv; charset=utf-8",
         "content-disposition": 'attachment; filename="orders.csv"',
@@ -30,8 +39,4 @@ export async function GET() {
   } catch (error) {
     return jsonError(error);
   }
-}
-
-function csv(value: string) {
-  return `"${value.replaceAll('"', '""')}"`;
 }

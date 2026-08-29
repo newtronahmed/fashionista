@@ -82,10 +82,15 @@ export async function verifyOtp(rawPhone: string, code: string, rawEmail?: strin
   }
 
   return db.transaction(async (tx) => {
-    await tx
+    // Consume conditionally so a concurrently replayed code cannot be used twice.
+    const consumed = await tx
       .update(otpChallenges)
       .set({ consumedAt: new Date() })
-      .where(eq(otpChallenges.id, challenge.id));
+      .where(and(eq(otpChallenges.id, challenge.id), isNull(otpChallenges.consumedAt)))
+      .returning({ id: otpChallenges.id });
+    if (!consumed[0]) {
+      throw new ApiError(401, "INVALID_OTP", "The code is invalid or expired.");
+    }
 
     let existing = await tx.query.userAccounts.findFirst({
       where: eq(userAccounts.phoneE164, phoneE164),

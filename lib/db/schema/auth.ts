@@ -23,6 +23,8 @@ export const userAccounts = pgTable(
     onboardingComplete: boolean("onboarding_complete").notNull().default(false),
     measurementUnit: measurementUnit("measurement_unit").notNull().default("cm"),
     locale: text("locale").notNull().default("en-GH"),
+    recoveryFailedAttempts: integer("recovery_failed_attempts").notNull().default(0),
+    recoveryLockedUntil: timestamp("recovery_locked_until", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -76,4 +78,18 @@ export const sessions = pgTable(
     uniqueIndex("sessions_token_hash_unique").on(table.tokenHash),
     index("sessions_user_idx").on(table.userId),
   ],
+);
+
+export const recoveryCodes = pgTable(
+  "recovery_codes",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => userAccounts.id, { onDelete: "cascade" }),
+    codeHash: text("code_hash").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+  },
+  (table) => [index("recovery_codes_user_idx").on(table.userId)],
 );

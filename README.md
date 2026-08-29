@@ -28,14 +28,19 @@ provider in production (boot fails if `NODE_ENV=production` and provider is mock
 StitchDesk ships as an installable Progressive Web App:
 
 - Web app manifest: `app/manifest.ts` (name, theme color, icons under `public/icons/`)
-- Service worker: `workers/sw.ts` caches the shell plus recent list/detail GETs and
-  falls back to `/offline`
+- Service worker: `public/sw.js` precaches the public shell (`/`, `/sign-in`, `/offline`,
+  manifest) and caches public hashed static assets. It is **privacy-first**: authenticated
+  pages and API responses are never cached, so no customer data can leak to the next user
+  of a shared device. Navigations are network-first with an `/offline` fallback.
 - Registration: `components/pwa-register.tsx` in the root layout
 - Install check: open the app over HTTPS (or localhost), confirm manifest + SW in
   DevTools Application panel, then use browser “Install app” / Add to Home Screen
 
-Offline notes: recent customers/orders can be viewed from cache; stage, note, and
-payment mutations queue in IndexedDB and flush via `POST /api/v1/sync/mutations`.
+Offline notes: the app shell remains usable offline and **mutations** (stage, note, and
+payment changes) queue in IndexedDB and flush via `POST /api/v1/sync/mutations`.
+Browsing recent customers/orders offline is intentionally **not** supported from the
+service-worker cache (authenticated data is never stored there); the offline page
+explains the fallback. Logging out purges all service-worker caches.
 Measurement share approvals and contact import require online connectivity.
 
 ## Optional integrations
@@ -51,6 +56,7 @@ Measurement share approvals and contact import require online connectivity.
 | `S3_REGION` | Bucket region (e.g. `eu-north-1`) |
 | `S3_BUCKET` | Private bucket name |
 | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | IAM (or compatible) credentials with PutObject + GetObject |
+| `MAINTENANCE_TOKEN` | Optional shared secret guarding maintenance endpoints (media GC cron) |
 
 Leave `S3_*` empty for local mock uploads (asset rows only). Production
 requires region, bucket, and keys (plus endpoint for non-AWS hosts) or
@@ -95,9 +101,40 @@ Latest run notes: [`specs/001-stitchdesk-mvp/quickstart-results.md`](specs/001-s
 
 Photos use short-lived signed PUT (upload) and signed GET (display) against a
 **private** S3-compatible bucket. Client images are compressed in
-`lib/media/compress.ts` before upload (max 5 MB after compression).
+`lib/media/compress.ts` before upload (max 5 MB after compression). After the PUT,
+the client calls `POST /api/v1/media/[id]/verify`, which HEADs the stored object
+and rejects (and deletes) anything oversized or of a disallowed content type, so
+the size cap is enforced server-side, not just in the browser.
 
-### Bucket checklist
+### Orphan cleanup
+
+Uploads that are never attached (abandoned uploads) are garbage-collected by
+`POST /api/v1/media/gc`, which deletes assets older than 24h that are not attached
+to an order, post, or profile photo. Guarded by the `MAINTENANCE_TOKEN` header
+(`x-maintenance-token`); run it from a cron job, e.g.:
+
+```bash
+curl -X POST https://app.example.com/api/v1/media/gc \
+  -H "x-maintenance-token: $MAINTENANCE_TOKEN"
+```
+
+## Account recovery
+
+Sign-in is phone + OTP; if the phone (and its email OTP channel) is lost, users can
+fall back to one-time **recovery codes** generated in Settings (`POST
+/api/v1/auth/recovery/codes`). Codes are stored only as HMACs, are single-use, and
+the account locks for 15 minutes after 5 failed attempts (`POST
+/api/v1/auth/recovery/verify`). Plaintext codes are shown exactly once on
+generation.
+
+## Operations
+
+- `GET /api/health` — liveness probe reporting app version and DB connectivity.
+- Security headers (CSP, `X-Frame-Options`, `nosniff`, HSTS in production) are set
+  in `next.config.ts`.
+- Server errors are logged as structured JSON via `lib/observability/logger.ts`.
+
+## Bucket checklist
 
 1. Create a private bucket (block public ACLs / public list).
 2. CORS — allow the app origin to PUT with `Content-Type`:

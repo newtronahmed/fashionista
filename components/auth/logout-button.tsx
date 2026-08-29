@@ -18,6 +18,12 @@ export function LogoutButton() {
       if (!response.ok && response.status !== 204) {
         throw new Error("Could not log out.");
       }
+      // Purge SW caches so no cached shell/data survives for the next user on
+      // a shared device. The shell re-caches on the next visit.
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+      }
       router.replace("/sign-in");
       router.refresh();
     } catch (caught) {

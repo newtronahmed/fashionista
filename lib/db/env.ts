@@ -27,6 +27,8 @@ const envSchema = z
     S3_BUCKET: optionalNonEmpty,
     S3_ACCESS_KEY_ID: optionalNonEmpty,
     S3_SECRET_ACCESS_KEY: optionalNonEmpty,
+    /** Optional shared secret for maintenance endpoints (e.g. media GC cron). */
+    MAINTENANCE_TOKEN: optionalNonEmpty,
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === "production" && env.OTP_PROVIDER === "mock") {

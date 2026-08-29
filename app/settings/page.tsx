@@ -1,4 +1,5 @@
 import { LogoutButton } from "@/components/auth/logout-button";
+import { RecoveryCodes } from "@/components/auth/recovery-codes";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { SyncStatus } from "@/components/sync/sync-status";
 import { AppHeader } from "@/components/ui/app-header";
@@ -31,6 +32,7 @@ export default async function SettingsPage() {
           <ListRow href="/reports" title="Reports" subtitle="Revenue and outstanding" />
         ) : null}
       </nav>
+      <RecoveryCodes />
       <LogoutButton />
     </main>
   );

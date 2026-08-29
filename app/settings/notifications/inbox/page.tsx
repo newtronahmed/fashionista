@@ -17,24 +17,36 @@ type NotificationItem = {
 export default function NotificationInboxPage() {
   const [items, setItems] = useState<NotificationItem[]>([]);
 
-  async function load() {
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/v1/notifications")
+      .then((response) => response.json())
+      .then((data: { items?: NotificationItem[] }) => {
+        if (!cancelled) setItems(data.items ?? []);
+      })
+      .catch(() => {
+        if (!cancelled) setItems([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  /** Refreshes the inbox after a mutation (event-handler context). */
+  async function reload() {
     const response = await fetch("/api/v1/notifications");
     const data = await response.json();
     setItems(data.items ?? []);
   }
 
-  useEffect(() => {
-    void load();
-  }, []);
-
   async function markRead(id: string) {
     await fetch(`/api/v1/notifications/${id}/read`, { method: "POST" });
-    await load();
+    await reload();
   }
 
   async function markAll() {
     await fetch("/api/v1/notifications/read-all", { method: "POST" });
-    await load();
+    await reload();
   }
 
   return (

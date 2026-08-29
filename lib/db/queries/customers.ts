@@ -19,12 +19,12 @@ export async function listCustomers(
   designerUserId: string,
   query = "",
   tag = "",
-  options: { limit?: number; offset?: number } = {},
+  options: { limit?: number; offset?: number; all?: boolean } = {},
 ) {
   const search = query.trim();
   const limit = options.limit ?? 50;
   const offset = options.offset ?? 0;
-  return db
+  const rows = db
     .select()
     .from(customers)
     .where(
@@ -40,9 +40,9 @@ export async function listCustomers(
         tag ? sql`${tag} = ANY(${customers.tags})` : undefined,
       ),
     )
-    .orderBy(desc(customers.updatedAt))
-    .limit(limit)
-    .offset(offset);
+    .orderBy(desc(customers.updatedAt));
+  // Exports want every matching row; list views paginate.
+  return options.all ? rows : rows.limit(limit).offset(offset);
 }
 
 /** Returns one active designer-owned customer or throws a safe 404. */

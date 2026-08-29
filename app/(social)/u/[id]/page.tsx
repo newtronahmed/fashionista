@@ -2,6 +2,7 @@ import { PostCard } from "@/components/social/post-card";
 import { FollowButton } from "@/components/social/follow-button";
 import { AppHeader } from "@/components/ui/app-header";
 import { Avatar } from "@/components/ui/avatar";
+import { ApiError } from "@/lib/api/errors";
 import { requireSession } from "@/lib/auth/guards";
 import { getPublicProfile } from "@/lib/db/queries/social";
 
@@ -14,7 +15,21 @@ export default async function ProfilePage({
   params: Promise<{ id: string }>;
 }) {
   const viewer = await requireSession();
-  const profile = await getPublicProfile(viewer.id, (await params).id);
+  const profileId = (await params).id;
+  let profile;
+  try {
+    profile = await getPublicProfile(viewer.id, profileId);
+  } catch (error) {
+    if (error instanceof ApiError && error.code === "PROFILE_PRIVATE") {
+      return (
+        <main className="shell stack">
+          <AppHeader title="Private profile" backHref="/feed" />
+          <p className="muted">Follow this designer to see their profile and posts.</p>
+        </main>
+      );
+    }
+    throw error;
+  }
   const name = profile.profile.displayName ?? "StitchDesk user";
   return (
     <main className="shell stack">

@@ -19,6 +19,7 @@ function env(partial: Partial<ServerEnv> = {}): ServerEnv {
     S3_BUCKET: undefined,
     S3_ACCESS_KEY_ID: undefined,
     S3_SECRET_ACCESS_KEY: undefined,
+    MAINTENANCE_TOKEN: undefined,
     ...partial,
   };
 }

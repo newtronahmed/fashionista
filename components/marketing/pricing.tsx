@@ -2,36 +2,52 @@
 
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { MarketingButton } from "@/components/marketing/button";
 import { MarketingReveal } from "@/components/marketing/reveal";
 import { capabilities, formatInr, plans, site, yearlyInr } from "@/lib/marketing/content";
 
 type BillingPeriod = "monthly" | "yearly";
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void): () => void {
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
+}
+
+function getReducedMotionSnapshot(): boolean {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getReducedMotionServerSnapshot(): boolean {
+  return false;
+}
+
+/** Tracks prefers-reduced-motion as a live external store. */
+function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
+}
+
 /** Four-plan pricing with monthly/yearly toggle, Popular highlight, and comparison table. */
 export function Pricing() {
   const [period, setPeriod] = useState<BillingPeriod>("monthly");
   const [animating, setAnimating] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const hasMountedPeriod = useRef(false);
+  const reduceMotion = usePrefersReducedMotion();
 
-  useEffect(() => {
-    setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-
-  useEffect(() => {
-    if (!hasMountedPeriod.current) {
-      hasMountedPeriod.current = true;
-      return;
+  function selectPeriod(next: BillingPeriod) {
+    if (next === period) return;
+    setPeriod(next);
+    if (!reduceMotion) {
+      setAnimating(true);
+      window.setTimeout(() => setAnimating(false), 280);
     }
-    if (reduceMotion) {
-      return;
-    }
-    setAnimating(true);
-    const timer = window.setTimeout(() => setAnimating(false), 280);
-    return () => window.clearTimeout(timer);
-  }, [period, reduceMotion]);
+  }
 
   return (
     <section id="pricing" className="mkt-section">
@@ -47,14 +63,14 @@ export function Pricing() {
             <button
               type="button"
               aria-pressed={period === "monthly"}
-              onClick={() => setPeriod("monthly")}
+              onClick={() => selectPeriod("monthly")}
             >
               Monthly
             </button>
             <button
               type="button"
               aria-pressed={period === "yearly"}
-              onClick={() => setPeriod("yearly")}
+              onClick={() => selectPeriod("yearly")}
             >
               Yearly
             </button>

@@ -14,24 +14,22 @@ export default function CustomerMeasurementsPage() {
   const [items, setItems] = useState<InboxItem[]>([]);
   const [error, setError] = useState("");
 
-  async function load() {
-    // Server-rendered alternative would need a query endpoint; reuse share list via me-scoped helper route pattern.
-    const response = await fetch("/api/v1/auth/me");
-    if (!response.ok) {
-      setError("Sign in as a customer to manage shares.");
-      return;
-    }
-    const inbox = await fetch("/api/v1/measurements/inbox");
-    if (!inbox.ok) {
-      setError("Could not load share requests.");
-      return;
-    }
-    const data = (await inbox.json()) as { items: InboxItem[] };
-    setItems(data.items);
-  }
-
   useEffect(() => {
-    void load();
+    let cancelled = false;
+    fetch("/api/v1/measurements/inbox")
+      .then((response) => {
+        if (!response.ok) throw new Error("INBOX_LOAD_FAILED");
+        return response.json() as Promise<{ items: InboxItem[] }>;
+      })
+      .then((data) => {
+        if (!cancelled) setItems(data.items);
+      })
+      .catch(() => {
+        if (!cancelled) setError("Could not load share requests.");
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function respond(shareId: string, decision: "approved" | "declined") {
@@ -40,12 +38,23 @@ export default function CustomerMeasurementsPage() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ decision }),
     });
-    await load();
+    await reload();
   }
 
   async function revoke(shareId: string) {
     await fetch(`/api/v1/measurements/share/${shareId}/revoke`, { method: "POST" });
-    await load();
+    await reload();
+  }
+
+  /** Refreshes the inbox after a mutation (event-handler context). */
+  async function reload() {
+    const response = await fetch("/api/v1/measurements/inbox");
+    if (!response.ok) {
+      setError("Could not load share requests.");
+      return;
+    }
+    const data = (await response.json()) as { items: InboxItem[] };
+    setItems(data.items);
   }
 
   return (
