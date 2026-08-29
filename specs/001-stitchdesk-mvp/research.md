@@ -40,17 +40,22 @@ lightweight TypeScript-first; easy local Docker Postgres for quickstart.
 
 ## 3. Authentication (phone OTP)
 
-**Decision**: Custom OTP flow: E.164 normalize → send SMS via provider abstraction
+**Decision**: Custom OTP flow: E.164 normalize → deliver OTP via provider abstraction
 → hashed OTP + expiry in DB → httpOnly secure session cookie after verify.
-Provider interface with Twilio (or Africa's Talking) adapter; console/mock
-adapter for local/dev.
+**Phone remains the account identity.** Delivery adapters:
+- `mock` — logs codes to the server terminal (local/dev/e2e only).
+- `resend` — emails the code via Resend (`RESEND_API_KEY` + `RESEND_FROM_EMAIL`);
+  email is required on OTP request when this provider is active.
+Production MUST NOT use `mock` (env validation fails closed).
 
 **Rationale**: Spec requires phone-first +233/international; session cookies fit
-Next.js server components; abstraction avoids hard lock-in.
+Next.js server components; Resend avoids SMS vendor cost/complexity for MVP while
+keeping the provider interface open for SMS later.
 
 **Alternatives considered**:
+- SMS (Twilio / Africa's Talking) — deferred; interface supports a future adapter.
 - Firebase Phone Auth — fast but harder offline/session control and data residency story.
-- Email-only magic link — fails primary market expectation.
+- Email-only magic link / email as primary identity — fails phone-first market expectation.
 - WhatsApp OTP as primary — optional later; not a hard dependency (constitution).
 
 ---
@@ -148,7 +153,7 @@ payloads from designer queries.
 
 **Decision**: Domain pure functions unit-tested (stages, money); integration
 tests for authz on measurement/payment routes; Playwright e2e for OTP (mock
-SMS), customer create, stage tap, payment, offline queue smoke.
+provider), customer create, stage tap, payment, offline queue smoke.
 
 **Rationale**: Constitution quality gates on critical paths.
 

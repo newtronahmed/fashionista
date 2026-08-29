@@ -1,13 +1,9 @@
 <!--
 Sync Impact Report
-- Version change: (none) → 1.0.0
-- Modified principles: N/A (initial ratification; placeholders replaced)
-  - [PRINCIPLE_1_NAME] → I. Mobile-First PWA Delivery
-  - [PRINCIPLE_2_NAME] → II. Privacy by Design (NON-NEGOTIABLE)
-  - [PRINCIPLE_3_NAME] → III. Designer Workflow Speed
-  - [PRINCIPLE_4_NAME] → IV. Offline-Tolerant Reliability
-  - [PRINCIPLE_5_NAME] → V. Simplicity Over Premature Scale
-- Added sections: Technology & Architecture Constraints; Quality & Delivery Standards
+- Version change: 1.0.0 → 1.0.1
+- Modified principles: II. Privacy by Design — OTP MAY be emailed (e.g. Resend)
+  while phone remains primary identity
+- Added sections: None
 - Removed sections: None
 - Follow-up TODOs: None
 -->
@@ -36,9 +32,10 @@ explicit consent and data minimization. Contact import MUST read only
 the contact the user selects; contacts MUST never be bulk-uploaded or
 shared. Measurement sharing MUST require linked StitchDesk accounts and
 explicit permission from the measurement owner. Auth defaults to phone
-number + OTP (with +233 and international formats); optional email is
-allowed. Secrets, OTPs, and PII MUST never appear in client logs,
-analytics payloads, or error reports.
+number + OTP (with +233 and international formats) as the account identity;
+OTP MAY be delivered by email (e.g. Resend) while phone remains primary.
+Optional email on the profile is allowed. Secrets, OTPs, and PII MUST never
+appear in client logs, analytics payloads, or error reports.
 
 Rationale: Trust around body measurements and contact lists is
 foundational; a privacy failure destroys product adoption.
@@ -137,4 +134,4 @@ specs and plans produced via Spec Kit (`/speckit-specify`,
 `/speckit-plan`); those artifacts MUST NOT silently override this
 document.
 
-**Version**: 1.0.0 | **Ratified**: 2026-08-16 | **Last Amended**: 2026-08-16
+**Version**: 1.0.1 | **Ratified**: 2026-08-16 | **Last Amended**: 2026-08-17

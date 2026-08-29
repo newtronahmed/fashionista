@@ -166,7 +166,7 @@ A designer on flaky connectivity can view recently loaded customers, orders, and
 
 ### Functional Requirements
 
-- **FR-001**: System MUST authenticate users primarily via phone number and one-time passcode, supporting Ghana (+233) and international formats, with optional email on the profile.
+- **FR-001**: System MUST authenticate users primarily via phone number and one-time passcode, supporting Ghana (+233) and international formats. Phone is the account identity; OTP MUST be delivered via a provider abstraction (`mock` log for local/e2e, or email via Resend in configured environments). Email MAY be required for OTP delivery when the Resend provider is active and MAY be stored on the profile.
 - **FR-002**: System MUST require role selection of Designer or Customer at onboarding (single active role for MVP; switching later is out of scope unless specified in a follow-on).
 - **FR-003**: System MUST allow profile setup including name, photo, location, bio, and business name for designers.
 - **FR-004**: System MUST allow designers to create, edit, delete, search, and filter customer records with required full name and phone, and optional email, address, gender, notes, and tags.

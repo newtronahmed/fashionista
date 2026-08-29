@@ -12,7 +12,10 @@ This guide validates the feature end-to-end after implementation. It is not an i
 - Node.js 22 LTS
 - Docker (PostgreSQL) or a local Postgres 16+ instance
 - S3-compatible bucket **or** local MinIO / mock upload adapter for photos
-- SMS provider mock enabled (`OTP_PROVIDER=mock` prints codes to server logs)
+- OTP provider: `OTP_PROVIDER=mock` prints codes to server logs (default for local/e2e).
+  For Resend email OTP: set `OTP_PROVIDER=resend`, `RESEND_API_KEY`, and
+  `RESEND_FROM_EMAIL` (verified sender). Never commit real API keys; rotate any
+  key that was exposed in chat or logs.
 - Modern Chromium or Safari for PWA/offline checks
 
 ## Setup (expected commands)
@@ -32,7 +35,7 @@ Open `http://localhost:3000`. Installability (manifest + SW) should register in 
 
 ### V1 — Auth & onboarding (P1)
 
-1. Request OTP for `+233501111111` (mock).
+1. Request OTP for `+233501111111` (mock). Email is optional under mock; required when using Resend.
 2. Verify with logged code; choose **Designer**; complete business profile.
 3. Land on empty customers/orders home with one primary CTA.
 4. Repeat with a second phone as **Customer**.
@@ -153,7 +156,7 @@ on the mutated order; queue flush still hits `/api/v1/sync/mutations`.
 
 ## Out of scope for this quickstart
 
-- Production SMS vendor wiring beyond mock
+- Production SMS vendor (Resend email OTP is the production path; SMS adapters later)
 - Native app stores
 - Configurable production stages
 - Multi-currency FX
