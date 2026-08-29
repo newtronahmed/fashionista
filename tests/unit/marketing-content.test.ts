@@ -49,5 +49,8 @@ describe("marketing copy", () => {
     expect(testimonials.some((item) => item.name === "Radha" && item.location === "Madurai")).toBe(
       true,
     );
+    expect(site.testimonialsDisclaimer).toMatch(/not independently verified/i);
+    expect(site.wordmarkLead + site.wordmarkAccent).toBe(site.brandName);
+    expect(site.comparePhoneLead).toBe("Every plan includes");
   });
 });

@@ -25,6 +25,7 @@ export const site: MarketingSite = {
   pricingHeadline: "Simple, Transparent Pricing",
   pricingSubtext: "Get started today, no credit card required",
   pricingFootnote: "All plans include full access to every feature during the 30-day trial.",
+  comparePhoneLead: "Every plan includes",
   featuresEyebrow: "Features",
   featuresHeadline: "Everything You Need to Run Your Business",
   featuresSubtext: "Powerful tools designed specifically for tailors and boutique owners",

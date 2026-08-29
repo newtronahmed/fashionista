@@ -93,6 +93,8 @@ export type MarketingSite = {
   pricingHeadline: string;
   pricingSubtext: string;
   pricingFootnote: string;
+  /** Phone-first comparison lead — used instead of the wide table. */
+  comparePhoneLead: string;
   featuresEyebrow: string;
   featuresHeadline: string;
   featuresSubtext: string;

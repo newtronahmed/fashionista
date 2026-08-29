@@ -11,17 +11,17 @@ export function HowItWorks() {
           <h2 className="mkt-h2">{site.howHeadline}</h2>
           <p className="mkt-lede">{site.howSubtext}</p>
         </MarketingReveal>
-        <ol className="mkt-steps">
-          {howItWorks.map((step) => (
-            <li key={step.index} className="mkt-step">
-              <MarketingReveal>
+        <MarketingReveal>
+          <ol className="mkt-steps">
+            {howItWorks.map((step) => (
+              <li key={step.index} className="mkt-step">
                 <div className="mkt-step__n">{step.index}</div>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
-              </MarketingReveal>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </MarketingReveal>
       </div>
     </section>
   );

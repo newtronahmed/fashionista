@@ -34,22 +34,22 @@ export function Features() {
           <h2 className="mkt-h2">{site.featuresHeadline}</h2>
           <p className="mkt-lede">{site.featuresSubtext}</p>
         </MarketingReveal>
-        <div className="mkt-feature-grid">
-          {features.map((feature) => {
-            const Icon = icons[feature.icon];
-            return (
-              <MarketingReveal key={feature.id}>
-                <article className="mkt-feature">
+        <MarketingReveal>
+          <div className="mkt-feature-grid">
+            {features.map((feature) => {
+              const Icon = icons[feature.icon];
+              return (
+                <article key={feature.id} className="mkt-feature">
                   <div className="mkt-icon">
                     <Icon size={20} aria-hidden />
                   </div>
                   <h3>{feature.title}</h3>
                   <p>{feature.description}</p>
                 </article>
-              </MarketingReveal>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </MarketingReveal>
       </div>
     </section>
   );

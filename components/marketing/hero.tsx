@@ -7,7 +7,7 @@ import { hero } from "@/lib/marketing/content";
 /** Landing hero with exact conversion copy and a stylized dashboard mock. */
 export function Hero() {
   return (
-    <section id="hero" className="mkt-section" style={{ paddingTop: "2.5rem" }}>
+    <section id="hero" className="mkt-section mkt-section--hero">
       <div className="mkt-wrap mkt-hero">
         <div>
           <p className="mkt-pill">{hero.eyebrow}</p>
@@ -15,7 +15,9 @@ export function Hero() {
           <p className="mkt-hero__sub">{hero.subheading}</p>
           <div className="mkt-hero__ctas">
             <MarketingButton asChild variant="primary">
-              <Link href={hero.primaryCta.href}>{hero.primaryCta.label}</Link>
+              <Link href={hero.primaryCta.href} aria-label="Log in to StitchDesk">
+                {hero.primaryCta.label}
+              </Link>
             </MarketingButton>
             <MarketingButton asChild variant="ghost">
               <Link href={hero.secondaryCta.href}>
@@ -27,7 +29,7 @@ export function Hero() {
           <ul className="mkt-trust">
             {hero.trustItems.map((item) => (
               <li key={item}>
-                <Check size={16} color="#C2622D" aria-hidden />
+                <Check size={16} className="mkt-check" aria-hidden />
                 {item}
               </li>
             ))}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MarketingButton } from "@/components/marketing/button";
 import { MarketingReveal } from "@/components/marketing/reveal";
 import { capabilities, formatInr, plans, site, yearlyInr } from "@/lib/marketing/content";
@@ -14,12 +14,17 @@ export function Pricing() {
   const [period, setPeriod] = useState<BillingPeriod>("monthly");
   const [animating, setAnimating] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const hasMountedPeriod = useRef(false);
 
   useEffect(() => {
     setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
   useEffect(() => {
+    if (!hasMountedPeriod.current) {
+      hasMountedPeriod.current = true;
+      return;
+    }
     if (reduceMotion) {
       return;
     }
@@ -56,12 +61,15 @@ export function Pricing() {
           </div>
         </div>
 
-        <div className="mkt-plans">
-          {plans.map((plan) => {
-            const amount = period === "yearly" ? yearlyInr(plan.monthlyInr) : plan.monthlyInr;
-            return (
-              <MarketingReveal key={plan.id}>
-                <article className={`mkt-plan ${plan.popular ? "mkt-plan--popular" : ""}`}>
+        <MarketingReveal>
+          <div className="mkt-plans">
+            {plans.map((plan) => {
+              const amount = period === "yearly" ? yearlyInr(plan.monthlyInr) : plan.monthlyInr;
+              return (
+                <article
+                  key={plan.id}
+                  className={`mkt-plan ${plan.popular ? "mkt-plan--popular" : ""}`}
+                >
                   {plan.popular ? <span className="mkt-badge">Popular</span> : null}
                   <h3>{plan.name}</h3>
                   <p className={`mkt-price ${animating && !reduceMotion ? "is-animating" : ""}`}>
@@ -75,9 +83,21 @@ export function Pricing() {
                     <Link href={plan.ctaHref}>{plan.ctaLabel}</Link>
                   </MarketingButton>
                 </article>
-              </MarketingReveal>
-            );
-          })}
+              );
+            })}
+          </div>
+        </MarketingReveal>
+
+        <div className="mkt-compare-phone">
+          <p className="mkt-compare-phone__lead">{site.comparePhoneLead}</p>
+          <ul>
+            {capabilities.map((row) => (
+              <li key={row.id}>
+                <Check size={18} className="mkt-check" aria-hidden />
+                {row.label}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="mkt-table-wrap">
@@ -100,7 +120,10 @@ export function Pricing() {
                   {plans.map((plan) => (
                     <td key={plan.id}>
                       {row.included[plan.id] ? (
-                        <Check size={18} color="#C2622D" aria-label="Included" />
+                        <>
+                          <Check size={18} className="mkt-check" aria-hidden />
+                          <span className="sr-only">Included</span>
+                        </>
                       ) : (
                         "—"
                       )}
