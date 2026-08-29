@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { site } from "@/lib/marketing/content";
+
+export const metadata: Metadata = {
+  title: "Help Center",
+  description: "Get help with StitchDesk accounts, orders, and billing questions.",
+};
+
+/** Help Center placeholder with a path to human support. */
+export default function HelpPage() {
+  return (
+    <article className="mkt-wrap mkt-inner">
+      <p className="mkt-eyebrow">Resources</p>
+      <h1>Help Center</h1>
+      <p>
+        Guides are on the way. For now, write to{" "}
+        <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> or visit{" "}
+        <Link href="/contact">Contact</Link>.
+      </p>
+    </article>
+  );
+}

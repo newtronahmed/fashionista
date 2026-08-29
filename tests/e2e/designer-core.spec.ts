@@ -7,8 +7,10 @@ import { expect, test } from "@playwright/test";
 test.describe("designer core smoke", () => {
   test("landing and sign-in shell render", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /Your work/i })).toBeVisible();
-    await page.getByRole("link", { name: /Get started/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /Manage Your Tailoring & Boutique Business with Ease/i }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "Log in" }).first().click();
     await expect(page).toHaveURL(/sign-in/);
   });
 
