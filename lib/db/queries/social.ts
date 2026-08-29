@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, inArray, notInArray, sql } from "drizzle-orm";
+import { and, desc, eq, ilike, inArray, notInArray, or, sql } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import { db } from "@/lib/db/client";
 import { profiles, userAccounts } from "@/lib/db/schema/auth";
@@ -14,6 +14,7 @@ import {
 } from "@/lib/db/schema/social";
 import { withReadUrls } from "@/lib/media/signed-url";
 import { canViewProfile } from "@/lib/domain/social-visibility";
+import { extractHashtags } from "@/lib/domain/hashtags";
 
 export type CreatePostInput = {
   caption: string;
@@ -90,12 +91,147 @@ export async function getFeed(
   return enrichPosts(viewerUserId, posts);
 }
 
+/** Returns trending hashtags from recent post captions. */
+export async function getTrendingHashtags(limit = 12) {
+  const posts = await db
+    .select({ caption: socialPosts.caption })
+    .from(socialPosts)
+    .orderBy(desc(socialPosts.createdAt))
+    .limit(200);
+  const counts = new Map<string, number>();
+  for (const { caption } of posts) {
+    for (const tag of extractHashtags(caption)) {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([tag, count]) => ({ tag, count }));
+}
+
+export type ExploreFilter = "all" | "designers" | "customers" | "hashtags";
+
+/** Search people or grid posts for the explore surface. */
+export async function exploreContent(
+  viewerUserId: string,
+  query = "",
+  filter: ExploreFilter = "all",
+  limit = 60,
+) {
+  const trimmed = query.trim();
+  const [followed, privateProfiles] = await Promise.all([
+    db
+      .select({ id: follows.followingUserId })
+      .from(follows)
+      .where(eq(follows.followerUserId, viewerUserId)),
+    db
+      .select({ userId: notificationPreferences.userId })
+      .from(notificationPreferences)
+      .where(eq(notificationPreferences.profilePublic, false)),
+  ]);
+  const followedIds = new Set(followed.map((row) => row.id));
+  const privateIds = new Set(privateProfiles.map((row) => row.userId));
+
+  const people =
+    filter === "hashtags"
+      ? []
+      : await db
+          .select({
+            id: userAccounts.id,
+            role: userAccounts.role,
+            displayName: profiles.displayName,
+            businessName: profiles.businessName,
+            bio: profiles.bio,
+          })
+          .from(userAccounts)
+          .leftJoin(profiles, eq(profiles.userId, userAccounts.id))
+          .where(
+            and(
+              trimmed
+                ? or(
+                    ilike(profiles.displayName, `%${trimmed}%`),
+                    ilike(profiles.businessName, `%${trimmed}%`),
+                  )
+                : sql`true`,
+              filter === "designers" ? eq(userAccounts.role, "designer") : undefined,
+              filter === "customers" ? eq(userAccounts.role, "customer") : undefined,
+            ),
+          )
+          .orderBy(desc(userAccounts.createdAt))
+          .limit(20);
+
+  const visiblePeople = people.filter((person) => {
+    if (person.id === viewerUserId) return true;
+    if (followedIds.has(person.id)) return true;
+    return !privateIds.has(person.id);
+  });
+
+  const suggestedExcluded = [...new Set([viewerUserId, ...followedIds, ...privateIds])];
+  const captionFilter =
+    filter === "hashtags" && trimmed
+      ? ilike(socialPosts.caption, `%#${trimmed.replace(/^#/, "")}%`)
+      : trimmed
+        ? ilike(socialPosts.caption, `%${trimmed}%`)
+        : undefined;
+
+  const gridPosts = await db
+    .select({
+      post: socialPosts,
+      displayName: profiles.displayName,
+      businessName: profiles.businessName,
+    })
+    .from(socialPosts)
+    .leftJoin(profiles, eq(profiles.userId, socialPosts.authorUserId))
+    .where(
+      and(
+        notInArray(socialPosts.authorUserId, suggestedExcluded),
+        captionFilter,
+      ),
+    )
+    .orderBy(desc(socialPosts.createdAt))
+    .limit(limit);
+
+  const enriched = await enrichPosts(viewerUserId, gridPosts);
+  const grid = enriched.filter((post) => post.photos?.some((photo) => photo.url));
+
+  return {
+    people: visiblePeople,
+    grid,
+    hashtags: await getTrendingHashtags(),
+  };
+}
+
+/** Lists posts a user has liked. */
+export async function listLikedPosts(viewerUserId: string, userId: string, limit = 30) {
+  const liked = await db
+    .select({ postId: postLikes.postId })
+    .from(postLikes)
+    .where(eq(postLikes.userId, userId))
+    .orderBy(desc(postLikes.createdAt))
+    .limit(limit);
+  if (!liked.length) return [];
+  const ids = liked.map((row) => row.postId);
+  const posts = await db
+    .select({
+      post: socialPosts,
+      displayName: profiles.displayName,
+      businessName: profiles.businessName,
+    })
+    .from(socialPosts)
+    .leftJoin(profiles, eq(profiles.userId, socialPosts.authorUserId))
+    .where(inArray(socialPosts.id, ids))
+    .orderBy(desc(socialPosts.createdAt));
+  return enrichPosts(viewerUserId, posts);
+}
+
 /** Loads a public profile plus recent posts and follow counts. */
 export async function getPublicProfile(viewerUserId: string, userId: string) {
   const [account] = await db
     .select({
       id: userAccounts.id,
       role: userAccounts.role,
+      email: userAccounts.email,
       displayName: profiles.displayName,
       businessName: profiles.businessName,
       bio: profiles.bio,
@@ -156,6 +292,7 @@ export async function getPublicProfile(viewerUserId: string, userId: string) {
     followingCount: followingCount?.count ?? 0,
     isFollowing: isFollowingViewer,
     posts: await enrichPosts(viewerUserId, posts),
+    email: viewerUserId === userId ? account.email : null,
   };
 }
 

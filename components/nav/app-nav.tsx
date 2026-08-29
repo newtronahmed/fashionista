@@ -2,69 +2,85 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, House, LayoutGrid, Menu, Ruler, Scissors, Settings, Users } from "lucide-react";
-
-const designerItems = [
-  { label: "Home", href: "/home", icon: House },
-  { label: "Customers", href: "/customers", icon: Users },
-  { label: "Orders", href: "/orders", icon: Scissors },
-  { label: "Feed", href: "/feed", icon: LayoutGrid },
-  { label: "More", href: "/settings", icon: Menu },
-] as const;
-
-const customerItems = [
-  { label: "Home", href: "/home", icon: House },
-  { label: "Measures", href: "/measurements", icon: Ruler },
-  { label: "Feed", href: "/feed", icon: LayoutGrid },
-  { label: "Alerts", href: "/settings/notifications/inbox", icon: Bell },
-  { label: "Settings", href: "/settings", icon: Settings },
-] as const;
-
-function isActive(pathname: string, href: string) {
-  if (href === "/home") return pathname === "/home";
-  if (href === "/settings") {
-    return (
-      pathname === "/settings" ||
-      (pathname.startsWith("/settings/") && !pathname.startsWith("/settings/notifications"))
-    );
-  }
-  if (href === "/settings/notifications/inbox") {
-    return pathname.startsWith("/settings/notifications");
-  }
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+import { Heart, House, Plus, Search } from "lucide-react";
+import { Avatar } from "@/components/ui/avatar";
 
 type AppNavProps = {
-  role: "designer" | "customer";
+  profileName: string;
   alertsCount?: number;
 };
 
-/** Role-aware primary tab bar with icons, labels, and active state. */
-export function AppNav({ role, alertsCount = 0 }: AppNavProps) {
+function isActive(pathname: string, href: string) {
+  if (href === "/feed") return pathname === "/feed" || pathname.startsWith("/feed/");
+  if (href === "/explore") return pathname.startsWith("/explore");
+  if (href === "/activity") return pathname.startsWith("/activity");
+  if (href === "/me") return pathname === "/me" || pathname.startsWith("/u/");
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Social-first tab bar: Home, Explore, +, Activity, Profile. */
+export function AppNav({ profileName, alertsCount = 0 }: AppNavProps) {
   const pathname = usePathname() ?? "/";
-  const items = role === "designer" ? designerItems : customerItems;
+
+  if (pathname.startsWith("/posts/new")) return null;
+
+  const profileActive = isActive(pathname, "/me");
 
   return (
     <nav aria-label="Primary" className="tabbar">
-      {items.map((item) => {
-        const Icon = item.icon;
-        const active = isActive(pathname, item.href);
-        const showBadge = item.label === "Alerts" && alertsCount > 0;
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={`tabbar__item${active ? " is-active" : ""}`}
-            aria-current={active ? "page" : undefined}
-          >
-            <Icon size={24} strokeWidth={active ? 2.4 : 1.8} aria-hidden />
-            {item.label}
-            {showBadge ? (
-              <span className="tabbar__badge">{alertsCount > 9 ? "9+" : alertsCount}</span>
-            ) : null}
-          </Link>
-        );
-      })}
+      <Link
+        href="/feed"
+        className={`tabbar__item${isActive(pathname, "/feed") ? " is-active" : ""}`}
+        aria-current={isActive(pathname, "/feed") ? "page" : undefined}
+      >
+        <House size={24} strokeWidth={isActive(pathname, "/feed") ? 2.4 : 1.8} aria-hidden />
+        Home
+      </Link>
+      <Link
+        href="/explore"
+        className={`tabbar__item${isActive(pathname, "/explore") ? " is-active" : ""}`}
+        aria-current={isActive(pathname, "/explore") ? "page" : undefined}
+      >
+        <Search size={24} strokeWidth={isActive(pathname, "/explore") ? 2.4 : 1.8} aria-hidden />
+        Explore
+      </Link>
+      <Link
+        href="/posts/new"
+        className="tabbar__item tabbar__item--create"
+        aria-label="New post"
+      >
+        <span className="tabbar__create-btn">
+          <Plus size={22} strokeWidth={2.5} aria-hidden />
+        </span>
+      </Link>
+      <Link
+        href="/activity"
+        className={`tabbar__item${isActive(pathname, "/activity") ? " is-active" : ""}`}
+        aria-current={isActive(pathname, "/activity") ? "page" : undefined}
+      >
+        <Heart
+          size={24}
+          strokeWidth={isActive(pathname, "/activity") ? 2.4 : 1.8}
+          aria-hidden
+        />
+        Activity
+        {alertsCount > 0 ? (
+          <span className="tabbar__badge">{alertsCount > 9 ? "9+" : alertsCount}</span>
+        ) : null}
+      </Link>
+      <Link
+        href="/me"
+        className={`tabbar__item${profileActive ? " is-active" : ""}`}
+        aria-current={profileActive ? "page" : undefined}
+        aria-label="Profile"
+      >
+        <Avatar
+          name={profileName}
+          size={32}
+          className={profileActive ? "tabbar__avatar" : "tabbar__avatar"}
+        />
+        Profile
+      </Link>
     </nav>
   );
 }

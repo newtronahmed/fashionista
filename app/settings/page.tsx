@@ -23,7 +23,7 @@ export default async function SettingsPage() {
           subtitle="Choose what reaches this device"
         />
         <ListRow
-          href="/settings/notifications/inbox"
+          href="/activity"
           title="Notification inbox"
           subtitle="In-app alerts"
         />

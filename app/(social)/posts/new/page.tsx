@@ -1,21 +1,26 @@
 import { CreatePostForm } from "@/components/social/create-post-form";
-import { AppHeader } from "@/components/ui/app-header";
 import { requireSession } from "@/lib/auth/guards";
+import { getSettings } from "@/lib/db/queries/settings";
 
 export const dynamic = "force-dynamic";
 
-/** Create-post screen, optionally linked from a completed order. */
+/** Create-post screen without tab bar chrome. */
 export default async function NewPostPage({
   searchParams,
 }: {
   searchParams: Promise<{ orderId?: string }>;
 }) {
-  await requireSession();
+  const user = await requireSession();
   const orderId = (await searchParams).orderId;
+  const settings = await getSettings(user.id);
+  const profileName =
+    settings.account?.displayName ||
+    settings.account?.businessName ||
+    "StitchDesk";
+
   return (
-    <main className="shell stack">
-      <AppHeader title="New post" backHref="/feed" />
-      <CreatePostForm orderId={orderId} />
+    <main className="shell-composer">
+      <CreatePostForm orderId={orderId} profileName={profileName} />
     </main>
   );
 }

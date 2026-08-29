@@ -5,10 +5,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#141816",
-        canvas: "#eef0ea",
-        brand: "#8f2d56",
-        accent: "#9a7b3c",
+        ink: "#f4eee8",
+        canvas: "#161210",
+        brand: "#c86b5a",
+        accent: "#c86b5a",
       },
     },
   },

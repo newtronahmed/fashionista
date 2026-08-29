@@ -1,11 +1,12 @@
 type AvatarProps = {
   name: string;
   src?: string | null;
-  size?: 32 | 40 | 56;
+  size?: 32 | 40 | 56 | 80;
+  className?: string;
 };
 
 /** Photo or initials avatar. */
-export function Avatar({ name, src, size = 40 }: AvatarProps) {
+export function Avatar({ name, src, size = 40, className = "" }: AvatarProps) {
   const initials = name
     .split(" ")
     .filter(Boolean)
@@ -14,7 +15,7 @@ export function Avatar({ name, src, size = 40 }: AvatarProps) {
     .join("");
 
   return (
-    <span className={`avatar avatar--${size}`} aria-hidden={Boolean(src)}>
+    <span className={`avatar avatar--${size} ${className}`.trim()} aria-hidden={Boolean(src)}>
       {src ? <img src={src} alt="" /> : initials || "·"}
     </span>
   );

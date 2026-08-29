@@ -9,6 +9,9 @@ const protectedPrefixes = [
   "/reports",
   "/measurements",
   "/feed",
+  "/explore",
+  "/activity",
+  "/me",
   "/posts",
   "/u",
   "/settings",
@@ -32,7 +35,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/sign-in", request.url));
   }
   if (onboardingPaths.includes(request.nextUrl.pathname) && onboardingComplete) {
-    return NextResponse.redirect(new URL("/home", request.url));
+    return NextResponse.redirect(new URL("/feed", request.url));
   }
   return NextResponse.next();
 }
@@ -45,6 +48,9 @@ export const config = {
     "/reports/:path*",
     "/measurements/:path*",
     "/feed/:path*",
+    "/explore/:path*",
+    "/activity/:path*",
+    "/me/:path*",
     "/posts/:path*",
     "/u/:path*",
     "/settings/:path*",

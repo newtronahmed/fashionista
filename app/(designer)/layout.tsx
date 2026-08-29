@@ -1,14 +1,7 @@
 import type { ReactNode } from "react";
-import { AppNav } from "@/components/nav/app-nav";
-import { OfflineNotice } from "@/components/sync/offline-notice";
+import { AuthenticatedShell } from "@/components/nav/authenticated-shell";
 
 /** Provides navigation around authenticated designer screens. */
 export default function DesignerLayout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <OfflineNotice />
-      {children}
-      <AppNav role="designer" />
-    </>
-  );
+  return <AuthenticatedShell>{children}</AuthenticatedShell>;
 }

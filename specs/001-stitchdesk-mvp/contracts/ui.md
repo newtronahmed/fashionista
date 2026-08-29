@@ -28,8 +28,8 @@ App Router pages; they do not add endpoints.
   hidden behind tabs.
 - Unauthenticated routes (`/`, `/sign-in`, `/verify`, `/role`, `/onboarding`)
   MUST NOT render `TabBar`.
-- `theme-color` and manifest `theme_color` stay `#8F2D56`.
-- `background_color` MUST match `--canvas` (`#EEF0EA` cool linen).
+- `theme-color` and manifest `theme_color` stay `#161210` (Atelier Noir canvas).
+- `background_color` MUST match `--canvas` (`#161210` chocolate).
 - Landing (`/`) MUST be brand-first: Fraunces **StitchDesk** wordmark,
   stitch rule, one headline, one supporting line, one CTA. No cards/stats.
 - Visual motif: dashed `.stitch-rule` + threaded stage notches (Stitch Ledger).
@@ -38,31 +38,26 @@ App Router pages; they do not add endpoints.
 
 ## 2. Tab bar
 
-### Designer
+Unified social shell for **both** designer and customer roles:
 
 | Label | href | Lucide icon |
 |-------|------|-------------|
-| Home | `/home` | `house` |
-| Customers | `/customers` | `users` |
-| Orders | `/orders` | `scissors` |
-| Feed | `/feed` | `layout-grid` |
-| More | `/settings` | `menu` |
+| Home | `/feed` | `house` |
+| Explore | `/explore` | `search` |
+| Create | `/posts/new` | `plus` (center squircle, terracotta) |
+| Activity | `/activity` | `heart` |
+| Profile | `/me` | user avatar initials |
 
-### Customer
-
-| Label | href | Lucide icon |
-|-------|------|-------------|
-| Home | `/home` | `house` |
-| Measures | `/measurements` | `ruler` |
-| Feed | `/feed` | `layout-grid` |
-| Alerts | `/settings/notifications/inbox` | `bell` |
-| Settings | `/settings` | `settings` |
+Atelier tools (Studio `/home`, Customers, Orders, Measurements, Settings) live
+outside the tab bar — reachable from the Profile menu sheet.
 
 **Behavior**:
-- Exactly five items; equal width; icon 24px + label.
+- Exactly five items; equal width except center create; icon 24px + label (create has no label).
 - Hit target ≥ 44×44px per item.
-- Active: brand color + `aria-current="page"`.
-- Alerts tab MAY show an unread count badge (numeric, 9+).
+- Active: terracotta color + `aria-current="page"`; Profile tab highlights avatar ring.
+- Activity tab MAY show unread notification badge (numeric, 9+) for **both** roles.
+- Tab bar MUST NOT render on `/posts/new` (composer is full-screen).
+- Center **+** is a tab item, not a floating action button.
 - MUST be a `<nav aria-label="Primary">`.
 
 ---
@@ -219,9 +214,23 @@ MUST show (FR-006):
 
 ### Feed
 
-- Segmented Following / Suggested
-- Post cards: 1:1–4:5 image, caption, like/comment/repost
-- Empty following: copy + Suggested segment, not a dead end
+- Script **StitchDesk** wordmark header (no Following/Suggested segmented control on feed; discovery is `/explore`).
+- Post cards: full-bleed 1:1 media, icon action row, caption, like/comment/repost counts, author row
+- Empty following: terracotta empty state + CTA to Explore, not a dead end
+
+### Explore
+
+- Search people and hashtags; filter chips; trending hashtag rail; 3-column photo grid
+
+### Activity
+
+- Filter pills: All / Social / Studio / You (unread)
+- Social-style rows with avatars; `/settings/notifications/inbox` redirects here
+
+### Profile
+
+- Hero with warm wash, stat tiles, Posts/Likes tabs with photo grid
+- Own profile: Studio or My measurements, Edit profile, Share profile; hamburger menu for atelier links
 
 ### Settings
 
@@ -249,7 +258,7 @@ architecture.
 - Press/opacity 150–200ms `ease-out`.
 - Landing/auth MAY use one `fade-rise` entrance (`.enter`); stage step
   fill/color ≤200ms.
-- Active tab MAY show a 2px stitch underline tick.
+- Active tab uses terracotta tint (no stitch underline).
 - `@media (prefers-reduced-motion: reduce)`: no transform/width animation;
   instant state change is required; grain overlay disabled.
 
@@ -267,9 +276,9 @@ architecture.
 
 ## 8. Out of scope
 
-- New API routes or schema
-- Dark mode / user-selectable themes
+- New API routes or schema (except thin explore/search helpers)
+- User-selectable light/dark theme toggle (app is dark-first Atelier Noir)
 - Native store shells
 - Configurable production stages
 - Icon-only navigation
-- Floating action button
+- Floating action button (center + is a tab item)

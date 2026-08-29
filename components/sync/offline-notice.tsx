@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CloudOff } from "lucide-react";
 
 /** Slim safe-area banner shown only while the device is offline. */
 export function OfflineNotice() {
@@ -21,7 +22,17 @@ export function OfflineNotice() {
 
   return (
     <p className="offline-banner" role="status">
-      You’re offline. Recent data stays available; stage, notes, and payments will sync later.
+      <span style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+        <CloudOff size={16} aria-hidden />
+        You&apos;re offline — showing saved activity
+      </span>
+      <button
+        type="button"
+        className="offline-banner__retry pressable"
+        onClick={() => window.location.reload()}
+      >
+        Retry
+      </button>
     </p>
   );
 }

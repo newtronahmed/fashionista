@@ -29,7 +29,7 @@ export default function VerifyPage() {
 
   async function finish(result: VerifyResult) {
     if (!result.onboardingComplete) router.replace("/role");
-    else router.replace("/home");
+    else router.replace("/feed");
   }
 
   async function submitOtp(event: FormEvent) {

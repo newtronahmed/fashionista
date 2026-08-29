@@ -6,10 +6,10 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "StitchDesk",
     short_name: "StitchDesk",
     description: "Simple customer, order, and payment management for designers.",
-    start_url: "/",
+    start_url: "/feed",
     display: "standalone",
-    background_color: "#EEF0EA",
-    theme_color: "#8F2D56",
+    background_color: "#161210",
+    theme_color: "#161210",
     icons: [
       { src: "/icons/icon.svg", sizes: "any", type: "image/svg+xml" },
       {

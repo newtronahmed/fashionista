@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Great_Vibes, Plus_Jakarta_Sans } from "next/font/google";
 import { PwaRegister } from "@/components/pwa-register";
 import "./globals.css";
 
@@ -18,6 +18,14 @@ const display = Fraunces({
   adjustFontFallback: true,
 });
 
+const script = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
+  display: "swap",
+  adjustFontFallback: true,
+});
+
 export const metadata: Metadata = {
   title: { default: "StitchDesk", template: "%s · StitchDesk" },
   description: "Run your fashion business without the paperwork.",
@@ -27,14 +35,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#8F2D56",
+  themeColor: "#161210",
   viewportFit: "cover",
 };
 
 /** Provides the application document, fonts, and PWA registration shell. */
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${script.variable}`}>
       <body className={sans.className}>
         <PwaRegister />
         {children}

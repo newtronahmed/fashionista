@@ -40,7 +40,7 @@ function OnboardingContent() {
       });
       const data = (await response.json()) as { error?: { message: string } };
       if (!response.ok) throw new Error(data.error?.message ?? "Could not save profile.");
-      router.replace("/home");
+      router.replace("/feed");
       router.refresh();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not save profile.");
