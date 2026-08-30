@@ -15,7 +15,7 @@ export async function getNavContext(userId: string) {
   const profileName =
     settings.account?.displayName ||
     settings.account?.businessName ||
-    "StitchDesk";
+    "Fashionista";
   return { profileName, alertsCount };
 }
 

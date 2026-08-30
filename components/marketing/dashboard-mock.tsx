@@ -7,7 +7,7 @@ export function DashboardMock() {
         <span className="mkt-dot" style={{ background: "#E0C36A" }} />
         <span className="mkt-dot" style={{ background: "#7BBF8A" }} />
         <span className="meta" style={{ marginLeft: "0.5rem", color: "#8A8278" }}>
-          stitchdesk.app / studio
+          fashionista.app / studio
         </span>
       </div>
       <div className="mkt-chrome__body">

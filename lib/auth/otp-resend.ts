@@ -24,9 +24,9 @@ export class ResendOtpProvider implements OtpProvider {
     const { error } = await resend.emails.send({
       from: env.RESEND_FROM_EMAIL,
       to: email,
-      subject: "Your StitchDesk sign-in code",
+      subject: "Your Fashionista sign-in code",
       text: [
-        `Your StitchDesk code is ${code}.`,
+        `Your Fashionista code is ${code}.`,
         `It expires in ${expiresInMinutes} minutes.`,
         `Requested for phone ending …${phoneE164.slice(-4)}.`,
         "If you did not request this, you can ignore this email.",

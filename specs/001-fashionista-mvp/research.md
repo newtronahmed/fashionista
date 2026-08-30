@@ -1,6 +1,6 @@
-# Research: StitchDesk MVP
+# Research: Fashionista MVP
 
-**Feature**: `001-stitchdesk-mvp`  
+**Feature**: `001-fashionista-mvp`  
 **Date**: 2026-08-17 (UI increment) · originally 2026-08-16
 
 All Technical Context unknowns resolved below. No open NEEDS CLARIFICATION.

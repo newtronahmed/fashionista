@@ -4,15 +4,15 @@
 **Date**: 2026-08-29  
 **Storage**: Typed TypeScript modules (or JSON imported by the app). **No new database tables.**
 
-This is a **content model** for the public site. It is not the CRM/order domain in `001-stitchdesk-mvp`.
+This is a **content model** for the public site. It is not the CRM/order domain in `001-fashionista-mvp`.
 
 ## MarketingSite
 
 | Field | Type | Rules |
 |-------|------|--------|
-| brandName | string | Exactly `StitchDesk` |
+| brandName | string | Exactly `Fashionista` |
 | tagline | string | Footer description (exact brief copy) |
-| supportEmail | string | `support@stitchdesk.in` |
+| supportEmail | string | `support@fashionista.in` |
 | supportPhone | string | `+91 99941 64140` |
 | seoTitle | string | Distinct from app default; see research §8 |
 | seoDescription | string | Derived from hero subheading; ≤ ~155 chars |

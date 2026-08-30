@@ -3,7 +3,7 @@ import { site } from "@/lib/marketing/content";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Reach StitchDesk at ${site.supportEmail} or ${site.supportPhone}.`,
+  description: `Reach Fashionista at ${site.supportEmail} or ${site.supportPhone}.`,
 };
 
 /** Public contact details for support. */

@@ -1,4 +1,4 @@
-1. OverviewStitchDesk is a mobile-first (with web companion) platform that combines a specialized CRM and order management system for fashion designers/tailors with a social network layer. Designers manage customers, measurements, orders, payments, and production stages. Customers and designers connect socially to share measurements securely, post collections, follow designers, and interact around fashion.The product originated from independent ideas in 2017 that converged into a unified application in 2026. Core value: reduce admin friction for small-to-medium fashion businesses while creating a network effect around measurements, orders, and style discovery.Primary markets initially: Ghana and similar markets (local currency support, phone number formats, WhatsApp integration patterns), with expansion potential.2. Goals and ObjectivesGive fashion designers a single tool to replace notebooks, WhatsApp threads, and spreadsheets for customer and order management.
+1. OverviewFashionista is a mobile-first (with web companion) platform that combines a specialized CRM and order management system for fashion designers/tailors with a social network layer. Designers manage customers, measurements, orders, payments, and production stages. Customers and designers connect socially to share measurements securely, post collections, follow designers, and interact around fashion.The product originated from independent ideas in 2017 that converged into a unified application in 2026. Core value: reduce admin friction for small-to-medium fashion businesses while creating a network effect around measurements, orders, and style discovery.Primary markets initially: Ghana and similar markets (local currency support, phone number formats, WhatsApp integration patterns), with expansion potential.2. Goals and ObjectivesGive fashion designers a single tool to replace notebooks, WhatsApp threads, and spreadsheets for customer and order management.
 Enable secure measurement sharing between customers and designers via linked accounts.
 Create a lightweight social layer for designers to showcase work and build following.
 Support end-to-end order lifecycle with clear stage tracking and financial visibility (including profit).
@@ -27,13 +27,13 @@ Empty states with clear CTAs.
 
 5.2 Customer Management (CRM)Create / edit / delete customer.
 Fields: Full name (required), phone (required), email, address, gender, notes, tags.
-Customer detail view: summary cards (Total Orders, Total Spent, Balance Due), contact details, StitchDesk Social section (“Check for StitchDesk account” to enable measurement sharing), Call button, + New Order, Measurements button, Recent Orders list.
+Customer detail view: summary cards (Total Orders, Total Spent, Balance Due), contact details, Fashionista Social section (“Check for Fashionista account” to enable measurement sharing), Call button, + New Order, Measurements button, Recent Orders list.
 Search and filter customers.
-Ability to link a customer record to a StitchDesk user account for measurement sharing and social features.
+Ability to link a customer record to a Fashionista user account for measurement sharing and social features.
 
 5.3 MeasurementsStructured measurement profiles (standard body measurements + custom fields).
 Multiple measurement sets per customer (e.g., different styles or dates).
-Secure sharing: only when both parties have linked StitchDesk accounts and explicit permission.
+Secure sharing: only when both parties have linked Fashionista accounts and explicit permission.
 Designer can request measurements; customer can approve/share.
 History and notes on measurements.
 Units preference (cm / inches).
@@ -63,7 +63,7 @@ Simple totals and reports (total revenue, outstanding balances) – expand later
 Feed: posts of collections, sneak peeks, finished work (image + caption).
 Like, comment, share/repost actions.
 Follow designers.
-“StitchDesk Social” integration on customer records for measurement enablement.
+“Fashionista Social” integration on customer records for measurement enablement.
 Ability for designers to post from order completion or collection views.
 Basic discovery (following feed + suggested designers).
 
@@ -92,7 +92,7 @@ Platforms: iOS and Android (React Native, Flutter, or native). Responsive web ap
 7. User Stories (Selected High-Priority)As a designer, I can import a customer from my contacts so I don’t retype details.
 As a designer, I can create an order and move it through production stages with one tap.
 As a designer, I can see profit and outstanding balance on every order.
-As a designer, I can check if my customer has a StitchDesk account and request/share measurements securely.
+As a designer, I can check if my customer has a Fashionista account and request/share measurements securely.
 As a customer, I can share my measurements with a designer I trust.
 As a designer, I can post a collection sneak peek to my followers.
 As a user, I receive clear notifications when an order stage changes or a measurement is shared.

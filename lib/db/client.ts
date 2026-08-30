@@ -11,34 +11,43 @@ import * as orderSchema from "./schema/orders";
 import * as paymentSchema from "./schema/payments";
 import * as socialSchema from "./schema/social";
 
-const globalDatabase = globalThis as unknown as {
-  sql?: ReturnType<typeof postgres>;
+const schema = {
+  ...authSchema,
+  ...crmSchema,
+  ...mediaSchema,
+  ...measurementSchema,
+  ...notificationSchema,
+  ...orderSchema,
+  ...paymentSchema,
+  ...socialSchema,
 };
 
-/** Vercel lambdas must not open a 10-connection pool per isolate. */
-const isServerless = Boolean(process.env.VERCEL);
+type Sql = ReturnType<typeof postgres>;
+type AppDatabase = ReturnType<typeof drizzle<typeof schema>>;
 
-const sql =
-  globalDatabase.sql ??
-  postgres(getServerEnv().DATABASE_URL, {
+const globalDatabase = globalThis as unknown as {
+  sql?: Sql;
+  db?: AppDatabase;
+};
+
+/** Creates a postgres.js pool sized for Vercel isolates or a long-lived Node process. */
+function createSql(): Sql {
+  const isServerless = Boolean(process.env.VERCEL);
+  return postgres(getServerEnv().DATABASE_URL, {
     max: isServerless ? 1 : process.env.NODE_ENV === "production" ? 10 : 1,
     prepare: false,
     idle_timeout: 20,
     connect_timeout: 10,
   });
+}
 
-// Reuse across hot reload and warm Vercel isolates.
-globalDatabase.sql = sql;
-
-export const db = drizzle(sql, {
-  schema: {
-    ...authSchema,
-    ...crmSchema,
-    ...mediaSchema,
-    ...measurementSchema,
-    ...notificationSchema,
-    ...orderSchema,
-    ...paymentSchema,
-    ...socialSchema,
+/** Shared Drizzle client. Lazy so `next build` can analyze routes before runtime env is read. */
+export const db: AppDatabase = new Proxy({} as AppDatabase, {
+  get(_target, property, receiver) {
+    if (!globalDatabase.db) {
+      globalDatabase.sql ??= createSql();
+      globalDatabase.db = drizzle(globalDatabase.sql, { schema });
+    }
+    return Reflect.get(globalDatabase.db, property, receiver);
   },
 });

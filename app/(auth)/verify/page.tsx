@@ -16,7 +16,7 @@ type VerifyResult = {
 };
 
 function phoneFromStorage(): string | null {
-  return sessionStorage.getItem("stitchdesk:verify-phone");
+  return sessionStorage.getItem("fashionista:verify-phone");
 }
 
 /** Renders the six-digit OTP verification step, with a recovery-code fallback. */
@@ -36,7 +36,7 @@ export default function VerifyPage() {
     event.preventDefault();
     const phoneE164 = phoneFromStorage();
     if (!phoneE164) return router.replace("/sign-in");
-    const email = sessionStorage.getItem("stitchdesk:verify-email") ?? undefined;
+    const email = sessionStorage.getItem("fashionista:verify-email") ?? undefined;
     setPending(true);
     setError("");
     try {
@@ -86,7 +86,7 @@ export default function VerifyPage() {
   return (
     <main className="shell-auth stack enter">
       <p className="wordmark" style={{ fontSize: "clamp(1.75rem, 6vw, 2.25rem)" }}>
-        StitchDesk
+        Fashionista
       </p>
       <hr className="stitch-rule" aria-hidden />
       <h1 className="title">

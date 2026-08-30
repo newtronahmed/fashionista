@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Notes from StitchDesk for tailors and made-to-order designers.",
+  description: "Notes from Fashionista for tailors and made-to-order designers.",
 };
 
 /** Placeholder blog listing until an editorial CMS exists. */

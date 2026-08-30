@@ -6,10 +6,10 @@ export default function RolePage() {
   return (
     <main className="shell-auth stack enter">
       <p className="wordmark" style={{ fontSize: "clamp(1.75rem, 6vw, 2.25rem)" }}>
-        StitchDesk
+        Fashionista
       </p>
       <hr className="stitch-rule" aria-hidden />
-      <h1 className="title">How will you use StitchDesk?</h1>
+      <h1 className="title">How will you use Fashionista?</h1>
       <p className="muted">Choose carefully. Role switching is not available yet.</p>
       <div className="stack">
         <section className="card card--ledger stack">

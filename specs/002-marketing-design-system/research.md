@@ -1,4 +1,4 @@
-# Research: StitchDesk Marketing Site & Atelier Design System
+# Research: Fashionista Marketing Site & Atelier Design System
 
 **Feature**: `002-marketing-design-system`  
 **Date**: 2026-08-29
@@ -96,13 +96,13 @@
 
 ## 8. SEO
 
-**Decision**: Route-level `metadata` on the marketing layout/page. Title: `StitchDesk — Tailoring & Boutique Business Software`. Description: one sentence from hero subheading (trimmed to ~155 characters). `theme-color` on marketing layout MAY be `#C2622D` without changing authenticated `layout.tsx` if nested layouts override viewport; if Next.js merges to a single root viewport, **keep root `theme-color` wine for installed PWA** and set marketing-only metadata title/description on `/` so home-screen install chrome stays familiar.
+**Decision**: Route-level `metadata` on the marketing layout/page. Title: `Fashionista — Tailoring & Boutique Business Software`. Description: one sentence from hero subheading (trimmed to ~155 characters). `theme-color` on marketing layout MAY be `#C2622D` without changing authenticated `layout.tsx` if nested layouts override viewport; if Next.js merges to a single root viewport, **keep root `theme-color` wine for installed PWA** and set marketing-only metadata title/description on `/` so home-screen install chrome stays familiar.
 
 **Rationale**: PWA `theme-color` is part of 001 contract; title/description on `/` is the SEO surface visitors share.
 
 **Alternatives considered**:
 - Change global theme-color to terracotta — shifts installed PWA browser chrome.
-- Generic “StitchDesk” title only — fails FR-016.
+- Generic “Fashionista” title only — fails FR-016.
 
 ---
 

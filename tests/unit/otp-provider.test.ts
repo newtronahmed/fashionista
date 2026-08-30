@@ -34,7 +34,7 @@ describe("normalizeOtpEmail", () => {
 
 describe("getOtpProvider", () => {
   const baseEnv = {
-    DATABASE_URL: "postgres://postgres:postgres@localhost:5432/stitchdesk",
+    DATABASE_URL: "postgres://postgres:postgres@localhost:5432/fashionista",
     SESSION_SECRET: "replace-with-at-least-32-random-characters",
     NODE_ENV: "development",
   };
@@ -60,7 +60,7 @@ describe("getOtpProvider", () => {
     vi.stubEnv("NODE_ENV", baseEnv.NODE_ENV);
     vi.stubEnv("OTP_PROVIDER", "resend");
     vi.stubEnv("RESEND_API_KEY", "re_test_key");
-    vi.stubEnv("RESEND_FROM_EMAIL", "StitchDesk <otp@example.com>");
+    vi.stubEnv("RESEND_FROM_EMAIL", "Fashionista <otp@example.com>");
     const { getOtpProvider } = await import("@/lib/auth/otp-factory");
     const { ResendOtpProvider: Resend } = await import("@/lib/auth/otp-resend");
     expect(getOtpProvider()).toBeInstanceOf(Resend);
@@ -74,7 +74,7 @@ describe("getServerEnv OTP guards", () => {
   });
 
   it("rejects mock provider in production", async () => {
-    vi.stubEnv("DATABASE_URL", "postgres://postgres:postgres@localhost:5432/stitchdesk");
+    vi.stubEnv("DATABASE_URL", "postgres://postgres:postgres@localhost:5432/fashionista");
     vi.stubEnv("SESSION_SECRET", "replace-with-at-least-32-random-characters");
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("OTP_PROVIDER", "mock");
@@ -83,7 +83,7 @@ describe("getServerEnv OTP guards", () => {
   });
 
   it("requires Resend credentials when provider is resend", async () => {
-    vi.stubEnv("DATABASE_URL", "postgres://postgres:postgres@localhost:5432/stitchdesk");
+    vi.stubEnv("DATABASE_URL", "postgres://postgres:postgres@localhost:5432/fashionista");
     vi.stubEnv("SESSION_SECRET", "replace-with-at-least-32-random-characters");
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("OTP_PROVIDER", "resend");

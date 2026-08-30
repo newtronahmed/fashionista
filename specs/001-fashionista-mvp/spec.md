@@ -1,12 +1,12 @@
-# Feature Specification: StitchDesk MVP Platform
+# Feature Specification: Fashionista MVP Platform
 
-**Feature Branch**: `001-stitchdesk-mvp`
+**Feature Branch**: `001-fashionista-mvp`
 
 **Created**: 2026-08-16
 
 **Status**: Draft
 
-**Input**: User description: "Turn the StitchDesk PRD into a feature spec for a mobile-first installable web app covering CRM, orders, measurements, payments, social, and notifications."
+**Input**: User description: "Turn the Fashionista PRD into a feature spec for a mobile-first installable web app covering CRM, orders, measurements, payments, social, and notifications."
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -40,7 +40,7 @@ A designer creates, edits, searches, and views customers—including importing o
 1. **Given** a signed-in designer, **When** they create a customer with full name and phone (required) plus optional email, address, gender, notes, and tags, **Then** the customer appears in their list and detail view.
 2. **Given** a designer importing a contact, **When** the system requests permission, **Then** it shows: “We only read the single contact you select. Your contacts are never uploaded or shared.” and only the selected contact is used to prefill the customer form.
 3. **Given** existing customers, **When** the designer searches by name or phone or filters by tags, **Then** matching customers are shown promptly.
-4. **Given** a customer detail view, **When** the designer opens it, **Then** they see Total Orders, Total Spent, Balance Due, contact details, Call, + New Order, Measurements, Recent Orders, and a StitchDesk Social section to check for a linked account.
+4. **Given** a customer detail view, **When** the designer opens it, **Then** they see Total Orders, Total Spent, Balance Due, contact details, Call, + New Order, Measurements, Recent Orders, and a Fashionista Social section to check for a linked account.
 5. **Given** a customer record, **When** the designer edits or deletes it, **Then** changes persist (or the record is removed) and lists update accordingly.
 
 ---
@@ -82,7 +82,7 @@ A designer records payments against an order and always sees balance due and pro
 
 ### User Story 5 - Share Measurements Securely (Priority: P2)
 
-A designer links a customer record to a StitchDesk user (when available), requests measurements, and a customer approves sharing so measurements are reused securely instead of resent in chat.
+A designer links a customer record to a Fashionista user (when available), requests measurements, and a customer approves sharing so measurements are reused securely instead of resent in chat.
 
 **Why this priority**: Secure measurement sharing is a core differentiator, but it depends on both parties having accounts—slightly after basic CRM/orders.
 
@@ -90,7 +90,7 @@ A designer links a customer record to a StitchDesk user (when available), reques
 
 **Acceptance Scenarios**:
 
-1. **Given** a customer detail view, **When** the designer checks for a StitchDesk account and a matching user exists, **Then** they can link the CRM record to that account for measurement and social features.
+1. **Given** a customer detail view, **When** the designer checks for a Fashionista account and a matching user exists, **Then** they can link the CRM record to that account for measurement and social features.
 2. **Given** linked accounts, **When** the designer requests measurements, **Then** the customer receives a clear request and can approve or decline.
 3. **Given** approval, **When** either party views measurements, **Then** structured profiles (standard body fields + custom fields), multiple sets per customer, units (cm/inches), history, and notes are available as permitted.
 4. **Given** no link or no approval, **When** someone attempts to view the other party’s measurements, **Then** access is denied and the UI explains what is missing (link or permission).
@@ -157,7 +157,7 @@ A designer on flaky connectivity can view recently loaded customers, orders, and
 - What if Update Stage is tapped repeatedly or offline queue applies the same advance twice? Stage never skips backward unexpectedly; duplicate advances are idempotent so the order does not jump multiple stages unintentionally.
 - What if Amount Paid exceeds Total Price? Balance Due shows zero (or credit) with an overpaid indicator; profit still uses Amount Paid − estimated costs.
 - What if contact picker is unavailable on the device/browser? Manual customer entry remains fully available; import CTA explains the limitation.
-- What if the matched StitchDesk user declines linking or later revokes measurement sharing? Designer retains locally entered measurements only; shared sets become inaccessible and both parties are informed.
+- What if the matched Fashionista user declines linking or later revokes measurement sharing? Designer retains locally entered measurements only; shared sets become inaccessible and both parties are informed.
 - What if an order is deleted or a customer with orders is deleted? Deletion requires confirmation; orders block hard-delete of customers until orders are reassigned or explicitly removed per product rule (default: soft-hide customer with orders intact).
 - What if images fail to upload on slow networks? User sees retry; order/post can save without images or with partial success messaging.
 - What if currency is not GH¢? MVP defaults to GH¢; additional currencies may be selected only if enabled in settings foundation without breaking existing GH¢ amounts.
@@ -171,9 +171,9 @@ A designer on flaky connectivity can view recently loaded customers, orders, and
 - **FR-003**: System MUST allow profile setup including name, photo, location, bio, and business name for designers.
 - **FR-004**: System MUST allow designers to create, edit, delete, search, and filter customer records with required full name and phone, and optional email, address, gender, notes, and tags.
 - **FR-005**: System MUST support importing exactly one device contact at a time into a customer form, with the privacy message: “We only read the single contact you select. Your contacts are never uploaded or shared.” Contacts MUST NOT be bulk-uploaded or shared.
-- **FR-006**: System MUST show customer detail with Total Orders, Total Spent, Balance Due, contact details, Call action, + New Order, Measurements entry, Recent Orders, and StitchDesk account check/link.
+- **FR-006**: System MUST show customer detail with Total Orders, Total Spent, Balance Due, contact details, Call action, + New Order, Measurements entry, Recent Orders, and Fashionista account check/link.
 - **FR-007**: System MUST allow designers to store structured measurement profiles (standard body fields plus custom fields), multiple sets per customer, notes, history, and unit preference (cm or inches), including local-only sets when no account link exists.
-- **FR-008**: System MUST allow linking a customer CRM record to a StitchDesk user account when a match is found, and MUST restrict cross-account measurement visibility until explicit share approval.
+- **FR-008**: System MUST allow linking a customer CRM record to a Fashionista user account when a match is found, and MUST restrict cross-account measurement visibility until explicit share approval.
 - **FR-009**: System MUST allow designers to request measurements and customers to approve or decline sharing.
 - **FR-010**: System MUST allow creating orders linked to a customer with description/style, due date, total price, amount paid, balance, estimated costs, photos, and notes.
 - **FR-011**: System MUST provide a visual stage tracker with stages: New Order, Materials Bought, Cutting Started, Sewing in Progress, Fitting, Completed, Delivered, and one-tap advance to the next stage.
@@ -234,7 +234,7 @@ A designer on flaky connectivity can view recently loaded customers, orders, and
 - Production stages are fixed as listed; making stages configurable is deferred.
 - Profit formula for MVP is Amount Paid minus estimated costs (not cost-accounting inventory systems).
 - Payment methods include at least cash and mobile money; additional methods may be free-text or a short preset list.
-- “Check for StitchDesk account” matching uses phone number as the primary match key.
+- “Check for Fashionista account” matching uses phone number as the primary match key.
 - Local-only measurements on CRM records are always allowed for designers even without linking.
 - English copy only for MVP; currency default GH¢; structure should not block later localization.
 - Push notifications require user permission; if denied, in-app notifications still work.

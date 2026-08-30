@@ -1,4 +1,4 @@
-# StitchDesk
+# Fashionista
 
 Mobile-first Next.js PWA for fashion designers to manage customers, orders,
 production stages, payments, measurements, lightweight social, notifications,
@@ -25,7 +25,7 @@ provider in production (boot fails if `NODE_ENV=production` and provider is mock
 
 ## PWA installability
 
-StitchDesk ships as an installable Progressive Web App:
+Fashionista ships as an installable Progressive Web App:
 
 - Web app manifest: `app/manifest.ts` (name, theme color, icons under `public/icons/`)
 - Service worker: `public/sw.js` precaches the public shell (`/`, `/sign-in`, `/offline`,
@@ -49,7 +49,7 @@ Measurement share approvals and contact import require online connectivity.
 |----------|---------|
 | `OTP_PROVIDER` | `mock` (local log) or `resend` (email OTP). Production must use `resend`. |
 | `RESEND_API_KEY` | Resend API key; required when `OTP_PROVIDER=resend` |
-| `RESEND_FROM_EMAIL` | Verified sender, e.g. `StitchDesk <onboarding@yourdomain.com>` |
+| `RESEND_FROM_EMAIL` | Verified sender, e.g. `Fashionista <onboarding@yourdomain.com>` |
 | `NEXT_PUBLIC_OTP_DELIVERY` | Optional UI hint: `email` or `log` |
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | Web Push; omit for mock-friendly local notifications |
 | `S3_ENDPOINT` | Optional for AWS S3. Required for MinIO / R2 / Spaces API base URL |
@@ -71,10 +71,10 @@ Attach to the IAM user/key used by the app (replace bucket name):
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "StitchDeskMedia",
+      "Sid": "FashionistaMedia",
       "Effect": "Allow",
       "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
-      "Resource": "arn:aws:s3:::stichdesk/*"
+      "Resource": "arn:aws:s3:::fashionista/*"
     }
   ]
 }
@@ -93,9 +93,9 @@ npm run test:e2e
 npm run build
 ```
 
-Manual scenarios: [`specs/001-stitchdesk-mvp/quickstart.md`](specs/001-stitchdesk-mvp/quickstart.md)  
+Manual scenarios: [`specs/001-fashionista-mvp/quickstart.md`](specs/001-fashionista-mvp/quickstart.md)  
 UI shell checks (phone viewport, a11y, offline chrome): V10–V12 in that guide.  
-Latest run notes: [`specs/001-stitchdesk-mvp/quickstart-results.md`](specs/001-stitchdesk-mvp/quickstart-results.md)
+Latest run notes: [`specs/001-fashionista-mvp/quickstart-results.md`](specs/001-fashionista-mvp/quickstart-results.md)
 
 ## Media
 

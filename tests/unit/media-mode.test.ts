@@ -4,7 +4,7 @@ import { resolveMediaMode } from "@/lib/media/media-mode";
 
 function env(partial: Partial<ServerEnv> = {}): ServerEnv {
   return {
-    DATABASE_URL: "postgres://postgres:postgres@localhost:5432/stitchdesk",
+    DATABASE_URL: "postgres://postgres:postgres@localhost:5432/fashionista",
     SESSION_SECRET: "replace-with-at-least-32-random-characters",
     OTP_PROVIDER: "mock",
     NODE_ENV: "development",
@@ -13,7 +13,7 @@ function env(partial: Partial<ServerEnv> = {}): ServerEnv {
     NEXT_PUBLIC_OTP_DELIVERY: undefined,
     VAPID_PUBLIC_KEY: undefined,
     VAPID_PRIVATE_KEY: undefined,
-    VAPID_SUBJECT: "mailto:ops@stitchdesk.local",
+    VAPID_SUBJECT: "mailto:ops@fashionista.local",
     S3_ENDPOINT: undefined,
     S3_REGION: undefined,
     S3_BUCKET: undefined,
@@ -47,7 +47,7 @@ describe("isS3Configured", () => {
       isS3Configured(
         env({
           S3_REGION: "eu-north-1",
-          S3_BUCKET: "stitchdesk",
+          S3_BUCKET: "fashionista",
           S3_ACCESS_KEY_ID: "AKIA...",
           S3_SECRET_ACCESS_KEY: "secret",
         }),
@@ -58,7 +58,7 @@ describe("isS3Configured", () => {
         env({
           S3_ENDPOINT: "http://127.0.0.1:9000",
           S3_REGION: "us-east-1",
-          S3_BUCKET: "stitchdesk",
+          S3_BUCKET: "fashionista",
           S3_ACCESS_KEY_ID: "minio",
           S3_SECRET_ACCESS_KEY: "minio123",
         }),
@@ -68,7 +68,7 @@ describe("isS3Configured", () => {
       isS3Configured(
         env({
           S3_REGION: "eu-north-1",
-          S3_BUCKET: "stitchdesk",
+          S3_BUCKET: "fashionista",
           S3_ACCESS_KEY_ID: "AKIA...",
         }),
       ),

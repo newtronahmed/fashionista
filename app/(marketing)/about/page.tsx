@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article className="mkt-wrap mkt-inner">
-      <p className="mkt-eyebrow">StitchDesk</p>
+      <p className="mkt-eyebrow">Fashionista</p>
       <h1>About Us</h1>
       <p>{site.tagline}</p>
       <p>
         We build for tailors and designers who still run the shop from notebooks, WhatsApp
-        threads, and memory. StitchDesk keeps customers, measurements, orders, and payments on
+        threads, and memory. Fashionista keeps customers, measurements, orders, and payments on
         the phone, and gives makers a feed to show the work.
       </p>
     </article>

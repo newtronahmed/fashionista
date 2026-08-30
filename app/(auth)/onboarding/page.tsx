@@ -52,7 +52,7 @@ function OnboardingContent() {
   return (
     <main className="shell-auth stack enter">
       <p className="wordmark" style={{ fontSize: "clamp(1.75rem, 6vw, 2.25rem)" }}>
-        StitchDesk
+        Fashionista
       </p>
       <hr className="stitch-rule" aria-hidden />
       <h1 className="title">Set up your {role} profile</h1>

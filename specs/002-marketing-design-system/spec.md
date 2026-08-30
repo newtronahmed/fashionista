@@ -1,4 +1,4 @@
-# Feature Specification: StitchDesk Marketing Site & Atelier Design System
+# Feature Specification: Fashionista Marketing Site & Atelier Design System
 
 **Feature Branch**: `002-marketing-design-system`
 
@@ -10,9 +10,9 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Discover StitchDesk on a Polished Landing Page (Priority: P1)
+### User Story 1 - Discover Fashionista on a Polished Landing Page (Priority: P1)
 
-A tailor or boutique owner who is not signed in opens the public homepage and immediately understands what StitchDesk is, who it is for, and how to start — without seeing a generic AI-template layout.
+A tailor or boutique owner who is not signed in opens the public homepage and immediately understands what Fashionista is, who it is for, and how to start — without seeing a generic AI-template layout.
 
 **Why this priority**: The current public `/` page is a brand lockup with a single CTA. Conversion copy, trust signals, and product proof live nowhere a first-time visitor can scan.
 
@@ -20,10 +20,10 @@ A tailor or boutique owner who is not signed in opens the public homepage and im
 
 **Acceptance Scenarios**:
 
-1. **Given** an unauthenticated visitor on `/`, **When** the page loads, **Then** they see a sticky navbar with the “StitchDesk” logo, links (Features, Solutions, Testimonials, Pricing, Track your order, Blog), a ghost “Log in” control, and a primary CTA.
+1. **Given** an unauthenticated visitor on `/`, **When** the page loads, **Then** they see a sticky navbar with the “Fashionista” logo, links (Features, Solutions, Testimonials, Pricing, Track your order, Blog), a ghost “Log in” control, and a primary CTA.
 2. **Given** the hero, **When** visible, **Then** it shows the pill “🧵 Built for Tailors & Boutiques”, the H1 “Manage Your Tailoring & Boutique Business with Ease”, the specified subheading, primary “Log in”, secondary “See how it works”, and a trust row: “30-day free trial”, “No credit card required”, “Cancel anytime”.
 3. **Given** the hero visual, **When** rendered, **Then** it is a styled mock UI with a browser-chrome frame (placeholder cards/charts), not a real third-party screenshot.
-4. **Given** document metadata, **When** the page is inspected, **Then** `<title>` and meta description describe StitchDesk for tailors and boutique owners (not generic placeholder text).
+4. **Given** document metadata, **When** the page is inspected, **Then** `<title>` and meta description describe Fashionista for tailors and boutique owners (not generic placeholder text).
 
 ---
 
@@ -75,7 +75,7 @@ A visitor on a small phone uses a hamburger + slide-in drawer, follows footer/le
 1. **Given** a viewport below the desktop nav breakpoint, **When** the visitor opens the menu, **Then** a hamburger reveals a drawer sliding in from the right with a backdrop overlay, the same links and CTAs as desktop, and a clear close control.
 2. **Given** in-page nav items (Features, Solutions, Testimonials, Pricing), **When** activated, **Then** the page smooth-scrolls to the matching section (Solutions maps to How it Works).
 3. **Given** “Track your order” or “Blog”, **When** activated, **Then** the visitor lands on a dedicated public page that explains the next step (sign in to track; blog coming / empty list) — not a 404.
-4. **Given** the footer, **When** viewed, **Then** it uses a dark charcoal/navy background, brand column copy, Quick Links, Resources, contact (`support@stitchdesk.in`, `+91 99941 64140`), social placeholders (Instagram, Facebook, WhatsApp), copyright, Privacy Policy, and Terms.
+4. **Given** the footer, **When** viewed, **Then** it uses a dark charcoal/navy background, brand column copy, Quick Links, Resources, contact (`support@fashionista.in`, `+91 99941 64140`), social placeholders (Instagram, Facebook, WhatsApp), copyright, Privacy Policy, and Terms.
 
 ---
 
@@ -122,7 +122,7 @@ A visitor perceives premium, purpose-built craft (tokens, spacing, hover/focus) 
 - **FR-011**: Choose / Log in / primary hero CTA MUST route into the existing sign-in flow (`/sign-in`) unless the visitor is already in an authenticated session handled by current auth.
 - **FR-012**: Secondary “See how it works” MUST scroll to How it Works (play icon allowed); it MUST NOT embed a copyrighted video or screenshot.
 - **FR-013**: System MUST provide public routes (or equivalent) for Track your order, Blog, About Us, Contact, Help Center, Privacy Policy, and Terms that do not 404; thin placeholder content is allowed where a CMS or helpdesk does not exist.
-- **FR-014**: Footer MUST display `support@stitchdesk.in` and `+91 99941 64140` and social icon placeholders.
+- **FR-014**: Footer MUST display `support@fashionista.in` and `+91 99941 64140` and social icon placeholders.
 - **FR-015**: Marketing motion MUST use 200–300ms transitions; scroll-reveal on section entrance; respect `prefers-reduced-motion`.
 - **FR-016**: Page MUST set a specific `<title>` and meta description for SEO aligned with tailors and boutique owners.
 - **FR-017**: Marketing visual tokens MUST be scoped so authenticated app chrome can keep the existing workshop (linen/wine) language until a later product-wide rebrand is specified.

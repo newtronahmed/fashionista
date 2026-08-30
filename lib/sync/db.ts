@@ -14,7 +14,7 @@ export type SyncQueueItem = {
   createdAt: number;
 };
 
-interface StitchDeskDb extends DBSchema {
+interface FashionistaDb extends DBSchema {
   syncQueue: {
     key: string;
     value: SyncQueueItem;
@@ -22,12 +22,12 @@ interface StitchDeskDb extends DBSchema {
   };
 }
 
-let dbPromise: Promise<IDBPDatabase<StitchDeskDb>> | null = null;
+let dbPromise: Promise<IDBPDatabase<FashionistaDb>> | null = null;
 
 /** Opens the client IndexedDB used for the offline sync queue. */
 export function getSyncDb() {
   if (!dbPromise) {
-    dbPromise = openDB<StitchDeskDb>("stitchdesk", 1, {
+    dbPromise = openDB<FashionistaDb>("fashionista", 1, {
       upgrade(db) {
         const queue = db.createObjectStore("syncQueue", { keyPath: "id" });
         queue.createIndex("by-status", "status");

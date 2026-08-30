@@ -20,7 +20,7 @@ test.describe("marketing landing", () => {
     await page.locator("#pricing").scrollIntoViewIfNeeded();
     await expect(page.locator(".mkt-sticky-cta.is-visible")).toBeVisible();
     await expect(
-      page.locator(".mkt-sticky-cta").getByRole("link", { name: "Get started with StitchDesk" }),
+      page.locator(".mkt-sticky-cta").getByRole("link", { name: "Get started with Fashionista" }),
     ).toBeVisible();
   });
 
@@ -48,7 +48,7 @@ test.describe("marketing landing", () => {
     await page.goto("/");
     await expect(page.getByRole("button", { name: "Yearly" })).toHaveCount(0);
     await expect(page.getByText("₹")).toHaveCount(0);
-    await page.getByRole("link", { name: "Get started with StitchDesk" }).first().click();
+    await page.getByRole("link", { name: "Get started with Fashionista" }).first().click();
     await expect(page).toHaveURL(/sign-in/);
   });
 

@@ -21,7 +21,7 @@ export function AccountCheckButton({ customerId }: { customerId: string }) {
       if (!response.ok) throw new Error(data.error?.message ?? "Check failed.");
       setResult(
         data.found
-          ? `${data.displayName ?? "A customer"} has a StitchDesk account.`
+          ? `${data.displayName ?? "A customer"} has a Fashionista account.`
           : "No matching customer account yet.",
       );
     } catch (caught) {
@@ -32,7 +32,7 @@ export function AccountCheckButton({ customerId }: { customerId: string }) {
   return (
     <div className="stack">
       <Button variant="secondary" onClick={check}>
-        Check for StitchDesk account
+        Check for Fashionista account
       </Button>
       {result && <p className="muted">{result}</p>}
     </div>

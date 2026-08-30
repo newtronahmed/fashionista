@@ -1,5 +1,5 @@
 /**
- * StitchDesk service worker.
+ * Fashionista service worker.
  *
  * Offline strategy (privacy-first):
  * - Precache only the public app shell (/, /sign-in, /offline, manifest).
@@ -8,8 +8,8 @@
  *   cross-user data leaks on shared devices (a CRM holds measurements).
  * - Navigations are network-first and fall back to /offline when offline.
  */
-const SHELL_CACHE = "stitchdesk-shell-v3";
-const STATIC_CACHE = "stitchdesk-static-v1";
+const SHELL_CACHE = "fashionista-shell-v3";
+const STATIC_CACHE = "fashionista-static-v1";
 const SHELL = ["/", "/sign-in", "/offline", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

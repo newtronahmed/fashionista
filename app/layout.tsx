@@ -27,9 +27,9 @@ const script = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: { default: "StitchDesk", template: "%s · StitchDesk" },
+  title: { default: "Fashionista", template: "%s · Fashionista" },
   description: "Run your fashion business without the paperwork.",
-  applicationName: "StitchDesk",
+  applicationName: "Fashionista",
 };
 
 export const viewport: Viewport = {

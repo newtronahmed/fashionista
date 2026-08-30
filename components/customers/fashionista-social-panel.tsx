@@ -5,7 +5,7 @@ import { AccountCheckButton } from "@/components/customers/account-check-button"
 import { Button } from "@/components/ui/button";
 
 /** Surfaces account-link and measurement share CTAs on customer detail. */
-export function StitchDeskSocialPanel({
+export function FashionistaSocialPanel({
   customerId,
   linkedUserId,
 }: {
@@ -49,7 +49,7 @@ export function StitchDeskSocialPanel({
 
   return (
     <section className="card stack">
-      <h2 className="subtitle">StitchDesk Social</h2>
+      <h2 className="subtitle">Fashionista Social</h2>
       <AccountCheckButton customerId={customerId} />
       {linkedUserId ? (
         <p className="muted">Linked to account {linkedUserId.slice(0, 8)}…</p>

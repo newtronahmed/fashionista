@@ -48,7 +48,7 @@ export async function countRemainingRecoveryCodes(userId: string): Promise<numbe
 /**
  * Verifies a one-time recovery code for an existing phone account.
  * Errors are deliberately generic so the endpoint cannot be used to probe
- * which phone numbers have StitchDesk accounts.
+ * which phone numbers have Fashionista accounts.
  */
 export async function verifyRecoveryCode(rawPhone: string, code: string) {
   let phoneE164: string;

@@ -15,7 +15,7 @@ export default async function FeedPage() {
   return (
     <main className="shell stack">
       <header className="feed-header">
-        <p className="wordmark-script">StitchDesk</p>
+        <p className="wordmark-script">Fashionista</p>
         <div className="feed-header__actions">
           <Link href="/activity" className="post-social__action" aria-label="Activity">
             <Heart size={22} strokeWidth={1.8} aria-hidden />
@@ -53,7 +53,7 @@ export default async function FeedPage() {
         <div>
           <p className="meta">Sponsored</p>
           <p className="subtitle" style={{ fontSize: "0.9375rem" }}>
-            Grow your atelier with StitchDesk Premium
+            Grow your atelier with Fashionista Premium
           </p>
         </div>
       </Link>

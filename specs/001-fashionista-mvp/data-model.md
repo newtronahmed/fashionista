@@ -1,6 +1,6 @@
-# Data Model: StitchDesk MVP
+# Data Model: Fashionista MVP
 
-**Feature**: `001-stitchdesk-mvp`  
+**Feature**: `001-fashionista-mvp`  
 **Date**: 2026-08-17 (UI view model added) · originally 2026-08-16  
 **Source**: [spec.md](./spec.md) entities + [research.md](./research.md)
 

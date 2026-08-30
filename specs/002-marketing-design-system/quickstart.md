@@ -26,14 +26,14 @@ Open `http://localhost:3000/`.
 
 On `/`, confirm **exact** strings from [spec.md](./spec.md) / the product brief:
 
-1. Navbar labels and StitchDesk logo
+1. Navbar labels and Fashionista logo
 2. Hero eyebrow, H1, subheading, both CTAs, three trust items
 3. Eight feature titles + descriptions ([data-model.md](./data-model.md) icon map)
 4. Four How it Works titles + descriptions
 5. Radha testimonial plus ≥2 other cards
 6. Four plan names and monthly INR amounts; Popular on Standard
 7. Comparison rows (12) and trial footnote
-8. Footer description, `support@stitchdesk.in`, `+91 99941 64140`
+8. Footer description, `support@fashionista.in`, `+91 99941 64140`
 
 Fail if any block is Lorem Ipsum or a copyrighted screenshot.
 

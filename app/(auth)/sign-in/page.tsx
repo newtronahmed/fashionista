@@ -33,11 +33,11 @@ export default function SignInPage() {
       });
       const data = (await response.json()) as { error?: { message: string } };
       if (!response.ok) throw new Error(data.error?.message ?? "Could not send code.");
-      sessionStorage.setItem("stitchdesk:verify-phone", phone);
+      sessionStorage.setItem("fashionista:verify-phone", phone);
       if (trimmedEmail) {
-        sessionStorage.setItem("stitchdesk:verify-email", trimmedEmail);
+        sessionStorage.setItem("fashionista:verify-email", trimmedEmail);
       } else {
-        sessionStorage.removeItem("stitchdesk:verify-email");
+        sessionStorage.removeItem("fashionista:verify-email");
       }
       router.push("/verify");
     } catch (caught) {
@@ -50,7 +50,7 @@ export default function SignInPage() {
   return (
     <main className="shell-auth stack enter">
       <p className="wordmark" style={{ fontSize: "clamp(1.75rem, 6vw, 2.25rem)" }}>
-        StitchDesk
+        Fashionista
       </p>
       <hr className="stitch-rule" aria-hidden />
       <h1 className="title">Sign in with your phone</h1>

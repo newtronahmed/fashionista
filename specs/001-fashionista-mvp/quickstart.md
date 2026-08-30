@@ -1,6 +1,6 @@
-# Quickstart Validation Guide: StitchDesk MVP
+# Quickstart Validation Guide: Fashionista MVP
 
-**Feature**: `001-stitchdesk-mvp`  
+**Feature**: `001-fashionista-mvp`  
 **Date**: 2026-08-17 (UI validation added) · originally 2026-08-16  
 **Contracts**: [http-api.md](./contracts/http-api.md), [offline-sync.md](./contracts/offline-sync.md), [ui.md](./contracts/ui.md)  
 **Data model**: [data-model.md](./data-model.md)
@@ -46,7 +46,7 @@ Open `http://localhost:3000`. Installability (manifest + SW) should register in 
 
 1. Create customer manually (name + phone required).
 2. Where Contact Picker exists, import one contact; confirm privacy copy appears; only one contact prefills.
-3. Search by name/phone; open detail → totals zeros, Call, + New Order, Measurements, StitchDesk check.
+3. Search by name/phone; open detail → totals zeros, Call, + New Order, Measurements, Fashionista check.
 
 **Pass**: No bulk contacts uploaded (network tab shows only customer POST body).
 
@@ -73,7 +73,7 @@ Open `http://localhost:3000`. Installability (manifest + SW) should register in 
 
 ### V5 — Measurement sharing (P2)
 
-1. Customer account phone matches CRM customer; **Check for StitchDesk account** → link.
+1. Customer account phone matches CRM customer; **Check for Fashionista account** → link.
 2. Designer requests share; customer approves.
 3. Designer can read shared set; revoke → designer loses shared access; local CRM sets remain.
 

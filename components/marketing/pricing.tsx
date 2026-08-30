@@ -18,7 +18,7 @@ export function Pricing() {
         <MarketingReveal>
           <article className="mkt-plan mkt-plan--popular mkt-plan--access">
             <span className="mkt-badge">Early access</span>
-            <h3>StitchDesk</h3>
+            <h3>Fashionista</h3>
             <p className="mkt-price">
               Free
               <small>for now</small>

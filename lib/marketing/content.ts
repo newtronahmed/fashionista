@@ -10,14 +10,14 @@ import type {
 } from "@/lib/marketing/types";
 
 export const site: MarketingSite = {
-  brandName: "StitchDesk",
-  wordmarkLead: "Stitch",
-  wordmarkAccent: "Desk",
+  brandName: "Fashionista",
+  wordmarkLead: "Fashion",
+  wordmarkAccent: "ista",
   tagline:
     "A phone-first studio for tailors and made-to-order designers: customers, measurements, orders, payments, and a feed of the work.",
-  supportEmail: "support@stitchdesk.in",
+  supportEmail: "support@fashionista.in",
   supportPhone: "+91 99941 64140",
-  seoTitle: "StitchDesk — Measurements, orders, and work for tailors",
+  seoTitle: "Fashionista — Measurements, orders, and work for tailors",
   seoDescription:
     "Track measurements, custom orders, and payments. Share fittings with people you trust, and post finished work. Sign in with your phone.",
   pricingEyebrow: "Get started",
@@ -35,7 +35,7 @@ export const site: MarketingSite = {
   howSubtext: "Designer or customer — same sign-in, different home.",
   testimonialsEyebrow: "From the bench",
   testimonialsHeadline: "How the days are supposed to feel",
-  testimonialsSubtext: "Short samples of the jobs StitchDesk is built for.",
+  testimonialsSubtext: "Short samples of the jobs Fashionista is built for.",
   testimonialsDisclaimer:
     "Sample quotes for layout — not independently verified customer reviews.",
 };
@@ -95,7 +95,7 @@ export const features: FeatureCard[] = [
     id: "sharing",
     icon: "Share2",
     title: "Measurement sharing",
-    description: "Request a set only after both of you have StitchDesk accounts and the customer agrees.",
+    description: "Request a set only after both of you have Fashionista accounts and the customer agrees.",
   },
   {
     id: "social",

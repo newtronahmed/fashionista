@@ -1,4 +1,4 @@
-# Implementation Plan: StitchDesk Marketing Site & Atelier Design System
+# Implementation Plan: Fashionista Marketing Site & Atelier Design System
 
 **Branch**: `002-marketing-design-system` | **Date**: 2026-08-29 | **Spec**: [spec.md](./spec.md)
 
@@ -11,7 +11,7 @@
 
 Replace the brand-lockup public homepage with a **conversion landing page** (sticky nav through dark footer) and a **scoped marketing design system**: terracotta primary (`#C2622D`), charcoal-navy ink, warm canvas (`#FAF7F2`), gold accent, Plus Jakarta Sans, soft radii/shadows, and 200–300ms motion.
 
-Technical approach: a Next.js **`(marketing)` route group** with its own layout (`data-theme="marketing"`), static content modules matching [data-model.md](./data-model.md), and section components under `components/marketing/`. No billing API, CMS, or public order tracker. Choose/Log in continue to existing `/sign-in`. Authenticated PWA **keeps** Stitch Ledger tokens from `001-stitchdesk-mvp`.
+Technical approach: a Next.js **`(marketing)` route group** with its own layout (`data-theme="marketing"`), static content modules matching [data-model.md](./data-model.md), and section components under `components/marketing/`. No billing API, CMS, or public order tracker. Choose/Log in continue to existing `/sign-in`. Authenticated PWA **keeps** Stitch Ledger tokens from `001-fashionista-mvp`.
 
 See [research.md](./research.md) for tokens, yearly = 10× monthly, motion without Framer, and SEO vs PWA `theme-color`.
 

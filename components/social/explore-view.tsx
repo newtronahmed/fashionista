@@ -113,7 +113,7 @@ export function ExploreView({ q, filter, people, grid, hashtags }: ExploreViewPr
               />
               <div className="explore-person__body">
                 <Link href={`/u/${person.id}`}>
-                  <strong>{person.displayName ?? "StitchDesk user"}</strong>
+                  <strong>{person.displayName ?? "Fashionista user"}</strong>
                 </Link>
                 {person.businessName ? (
                   <p className="meta">{person.businessName}</p>

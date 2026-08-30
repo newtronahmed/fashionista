@@ -1,15 +1,15 @@
-# Implementation Plan: StitchDesk MVP Platform — Mobile-First UI Shell
+# Implementation Plan: Fashionista MVP Platform — Mobile-First UI Shell
 
-**Branch**: `001-stitchdesk-mvp` | **Date**: 2026-08-17 | **Spec**: [spec.md](./spec.md)
+**Branch**: `001-fashionista-mvp` | **Date**: 2026-08-17 | **Spec**: [spec.md](./spec.md)
 
-**Input**: Feature specification from `/specs/001-stitchdesk-mvp/spec.md`  
+**Input**: Feature specification from `/specs/001-fashionista-mvp/spec.md`  
 **User request**: Create a modern, sleek, mobile-first, intuitive UI for the existing application.
 
 **Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
 
 ## Summary
 
-StitchDesk already ships the six MVP pillars (auth, CRM, orders, payments,
+Fashionista already ships the six MVP pillars (auth, CRM, orders, payments,
 measurements, social, notifications, offline sync) as a Next.js PWA. This
 planning increment restyles that product into a **modern, sleek, phone-first
 atelier UI** without changing APIs or the domain model.
@@ -85,7 +85,7 @@ native shell. Complexity remains a restyle of the existing App Router tree.
 ### Documentation (this feature)
 
 ```text
-specs/001-stitchdesk-mvp/
+specs/001-fashionista-mvp/
 ├── plan.md              # This file (/speckit-plan command output)
 ├── research.md          # Phase 0 output (platform + UI)
 ├── data-model.md        # Phase 1 output (domain + UI view model)

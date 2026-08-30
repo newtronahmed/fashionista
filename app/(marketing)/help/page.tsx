@@ -4,7 +4,7 @@ import { site } from "@/lib/marketing/content";
 
 export const metadata: Metadata = {
   title: "Help Center",
-  description: "Get help with StitchDesk accounts, orders, and measurement sharing.",
+  description: "Get help with Fashionista accounts, orders, and measurement sharing.",
 };
 
 /** Help Center placeholder with a path to human support. */

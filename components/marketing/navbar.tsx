@@ -136,7 +136,7 @@ export function MarketingNavbar() {
             <Link href="/sign-in">Log in</Link>
           </MarketingButton>
           <MarketingButton asChild variant="primary">
-            <Link href="/sign-in" aria-label="Get started with StitchDesk">
+            <Link href="/sign-in" aria-label="Get started with Fashionista">
               Get started
             </Link>
           </MarketingButton>
@@ -201,7 +201,7 @@ export function MarketingNavbar() {
           <MarketingButton asChild variant="primary">
             <Link
               href="/sign-in"
-              aria-label="Get started with StitchDesk"
+              aria-label="Get started with Fashionista"
               onClick={() => {
                 clearDrawerHistory();
                 setOpen(false);

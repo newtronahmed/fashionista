@@ -1,11 +1,11 @@
 ---
 
-description: "Task list for the StitchDesk mobile-first UI shell increment"
+description: "Task list for the Fashionista mobile-first UI shell increment"
 ---
 
-# Tasks: StitchDesk MVP — Mobile-First UI Shell
+# Tasks: Fashionista MVP — Mobile-First UI Shell
 
-**Input**: Design documents from `/specs/001-stitchdesk-mvp/`
+**Input**: Design documents from `/specs/001-fashionista-mvp/`
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
@@ -24,8 +24,8 @@ description: "Task list for the StitchDesk mobile-first UI shell increment"
 ## Path Conventions
 
 - Single Next.js app at repository root: `app/`, `components/`, `lib/`, `tests/` (per plan.md)
-- UI contracts: `specs/001-stitchdesk-mvp/contracts/ui.md`
-- Tokens / screens: `specs/001-stitchdesk-mvp/data-model.md` (UI Design Model)
+- UI contracts: `specs/001-fashionista-mvp/contracts/ui.md`
+- Tokens / screens: `specs/001-fashionista-mvp/data-model.md` (UI Design Model)
 
 ---
 
@@ -109,7 +109,7 @@ description: "Task list for the StitchDesk mobile-first UI shell increment"
 - [x] T039 [P] [US2] Restyle edit-customer page with AppHeader in app/(designer)/customers/[id]/edit/page.tsx
 - [x] T040 [US2] Restyle customer detail: identity header, icon chip rail (Call, WhatsApp, New order, Measurements, Edit), three StatCards, recent-order ListRows in app/(designer)/customers/[id]/page.tsx
 - [x] T041 [P] [US2] Restyle delete confirmation to a token dialog in components/customers/delete-customer-dialog.tsx
-- [x] T042 [P] [US2] Restyle StitchDesk Social / account-link panel in components/customers/stitchdesk-social-panel.tsx
+- [x] T042 [P] [US2] Restyle Fashionista Social / account-link panel in components/customers/fashionista-social-panel.tsx
 - [x] T043 [P] [US2] Restyle account-check button to secondary/ghost tokens in components/customers/account-check-button.tsx
 
 **Checkpoint**: CRM list/detail match contracts/ui.md §4 Customer detail; US1 home still works
@@ -233,8 +233,8 @@ description: "Task list for the StitchDesk mobile-first UI shell increment"
 - [x] T076 [P] Remove leftover inline `style={{}}` from shared chrome in components/nav/app-nav.tsx and components/ui/button.tsx
 - [x] T077 [P] Add Playwright viewport smoke (375×812): tab `aria-current`, single empty CTA, order financials + Update Stage in viewport in tests/e2e/designer-core.spec.ts (quickstart V10)
 - [x] T078 [P] Add a `prefers-reduced-motion` smoke that stage advance still works in tests/e2e/designer-core.spec.ts (quickstart V11)
-- [x] T079 Point README UI notes at specs/001-stitchdesk-mvp/quickstart.md V10–V12 in README.md
-- [x] T080 Run quickstart V10–V12 validation (360px no horizontal scroll, AA contrast, offline banner) per specs/001-stitchdesk-mvp/quickstart.md
+- [x] T079 Point README UI notes at specs/001-fashionista-mvp/quickstart.md V10–V12 in README.md
+- [x] T080 Run quickstart V10–V12 validation (360px no horizontal scroll, AA contrast, offline banner) per specs/001-fashionista-mvp/quickstart.md
 
 ---
 

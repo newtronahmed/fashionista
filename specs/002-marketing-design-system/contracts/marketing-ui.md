@@ -5,7 +5,7 @@
 **Kind**: Presentation + static public routes (no new HTTP API)  
 **Related**: [data-model.md](../data-model.md), [spec.md](../spec.md)
 
-Authenticated APIs in `specs/001-stitchdesk-mvp/contracts/http-api.md` are **unchanged**.
+Authenticated APIs in `specs/001-fashionista-mvp/contracts/http-api.md` are **unchanged**.
 
 ---
 
@@ -49,7 +49,7 @@ Section `id`s MUST match hash links. Skip-to-content link SHOULD target `#main` 
 
 ```ts
 type MarketingNavbarProps = {
-  brand: string; // "StitchDesk"
+  brand: string; // "Fashionista"
   items: { label: string; href: string }[];
   loginHref: "/sign-in";
 };
@@ -137,7 +137,7 @@ Apply via `[data-theme="marketing"]` on the marketing layout wrapper, **not** by
 
 `/` MUST export Next.js `metadata`:
 
-- `title`: `StitchDesk — Tailoring & Boutique Business Software` (or equivalent, must include StitchDesk + tailor/boutique intent)
+- `title`: `Fashionista — Tailoring & Boutique Business Software` (or equivalent, must include Fashionista + tailor/boutique intent)
 - `description`: truncated hero subheading
 
 ---

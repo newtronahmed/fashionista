@@ -31,7 +31,7 @@ export default async function HomePage() {
       getReportSummary(user.id),
     ]);
     const greeting =
-      settings.account?.businessName || settings.account?.displayName || "StitchDesk";
+      settings.account?.businessName || settings.account?.displayName || "Fashionista";
     return (
       <main className="shell stack">
         <AppHeader
@@ -88,7 +88,7 @@ export default async function HomePage() {
   const pendingShares = inbox.filter((item) => item.share.status === "requested").length;
   return (
     <main className="shell stack">
-      <AppHeader title="Your StitchDesk" />
+      <AppHeader title="Your Fashionista" />
       <CustomerGlance pendingShareCount={pendingShares} unreadNotifications={unread} />
       <EmptyState
         title="Stay close to your designers"

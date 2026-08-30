@@ -1,8 +1,8 @@
 ---
-description: "Task list for the StitchDesk marketing site and atelier design system"
+description: "Task list for the Fashionista marketing site and atelier design system"
 ---
 
-# Tasks: StitchDesk Marketing Site & Atelier Design System
+# Tasks: Fashionista Marketing Site & Atelier Design System
 
 **Input**: Design documents from `/specs/002-marketing-design-system/`
 
@@ -53,7 +53,7 @@ description: "Task list for the StitchDesk marketing site and atelier design sys
 
 ---
 
-## Phase 3: User Story 1 - Discover StitchDesk on a Polished Landing Page (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - Discover Fashionista on a Polished Landing Page (Priority: P1) 🎯 MVP
 
 **Goal**: Unauthenticated visitors open `/` and see a terracotta atelier hero, sticky desktop nav, dashboard mock, and SEO metadata — then can reach `/sign-in`
 
@@ -61,11 +61,11 @@ description: "Task list for the StitchDesk marketing site and atelier design sys
 
 ### Implementation for User Story 1
 
-- [x] T008 [US1] Implement sticky desktop `MarketingNavbar` (StitchDesk logo → `/`, header items from content, ghost Log in + primary Log in → `/sign-in`) in components/marketing/navbar.tsx
+- [x] T008 [US1] Implement sticky desktop `MarketingNavbar` (Fashionista logo → `/`, header items from content, ghost Log in + primary Log in → `/sign-in`) in components/marketing/navbar.tsx
 - [x] T009 [P] [US1] Implement stylized `DashboardMock` (browser chrome + fake dashboard widgets, no copyrighted images) in components/marketing/dashboard-mock.tsx
 - [x] T010 [US1] Implement `Hero` (eyebrow pill, exact H1/subheading, primary Log in, secondary “See how it works” → `#how-it-works` with optional play icon, three trust items) composing `DashboardMock` in components/marketing/hero.tsx
 - [x] T011 [US1] Replace the brand-lockup homepage with marketing composition (`Navbar` + `<main>` + `Hero` + `#hero`) and delete the old lockup in app/page.tsx — if `(marketing)/page.tsx` owns `/`, remove the conflicting `app/page.tsx` and put the landing in app/(marketing)/page.tsx
-- [x] T012 [US1] Set SEO `metadata` title `StitchDesk — Tailoring & Boutique Business Software` and description from the hero subheading in app/(marketing)/page.tsx (or app/page.tsx if `/` stays there). Do not change root PWA `theme-color` in app/layout.tsx
+- [x] T012 [US1] Set SEO `metadata` title `Fashionista — Tailoring & Boutique Business Software` and description from the hero subheading in app/(marketing)/page.tsx (or app/page.tsx if `/` stays there). Do not change root PWA `theme-color` in app/layout.tsx
 
 **Checkpoint**: US1 is demoable without features, pricing, footer pages, or motion polish
 
@@ -113,7 +113,7 @@ description: "Task list for the StitchDesk marketing site and atelier design sys
 ### Implementation for User Story 4
 
 - [x] T020 [US4] Add hamburger, right-side drawer (`role="dialog"`), backdrop, Escape/backdrop close, and the same links/CTAs as desktop in components/marketing/navbar.tsx
-- [x] T021 [US4] Implement dark Footer (exact brand description, Quick Links, Resources, `support@stitchdesk.in`, `+91 99941 64140`, Instagram/Facebook/WhatsApp placeholders with accessible names, copyright + Privacy + Terms) in components/marketing/footer.tsx
+- [x] T021 [US4] Implement dark Footer (exact brand description, Quick Links, Resources, `support@fashionista.in`, `+91 99941 64140`, Instagram/Facebook/WhatsApp placeholders with accessible names, copyright + Privacy + Terms) in components/marketing/footer.tsx
 - [x] T022 [US4] Apply `html { scroll-behavior: smooth }` under the marketing theme and ensure Solutions → `#how-it-works` in app/globals.css and lib/marketing/content.ts
 - [x] T023 [US4] Render `Navbar` + `Footer` around all marketing children (landing + inner pages) in app/(marketing)/layout.tsx
 - [x] T024 [P] [US4] Add Track your order page (no order data; CTA to `/sign-in`) in app/(marketing)/track/page.tsx

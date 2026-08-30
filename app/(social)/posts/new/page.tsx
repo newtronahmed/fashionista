@@ -16,7 +16,7 @@ export default async function NewPostPage({
   const profileName =
     settings.account?.displayName ||
     settings.account?.businessName ||
-    "StitchDesk";
+    "Fashionista";
 
   return (
     <main className="shell-composer">

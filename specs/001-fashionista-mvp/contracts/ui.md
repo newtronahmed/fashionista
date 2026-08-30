@@ -1,6 +1,6 @@
-# StitchDesk UI Contract (Mobile-First Shell)
+# Fashionista UI Contract (Mobile-First Shell)
 
-**Feature**: `001-stitchdesk-mvp`  
+**Feature**: `001-fashionista-mvp`  
 **Date**: 2026-08-17  
 **Kind**: Presentation contract (no HTTP changes)  
 **Related**: [data-model.md](../data-model.md) UI Design Model, [http-api.md](./http-api.md), [offline-sync.md](./offline-sync.md)
@@ -30,7 +30,7 @@ App Router pages; they do not add endpoints.
   MUST NOT render `TabBar`.
 - `theme-color` and manifest `theme_color` stay `#161210` (Atelier Noir canvas).
 - `background_color` MUST match `--canvas` (`#161210` chocolate).
-- Landing (`/`) MUST be brand-first: Fraunces **StitchDesk** wordmark,
+- Landing (`/`) MUST be brand-first: Fraunces **Fashionista** wordmark,
   stitch rule, one headline, one supporting line, one CTA. No cards/stats.
 - Visual motif: dashed `.stitch-rule` + threaded stage notches (Stitch Ledger).
 
@@ -208,13 +208,13 @@ MUST show (FR-006):
 - Chip rail: Call, WhatsApp (optional), New order, Measurements, Edit
 - 3 StatCards: Total orders, Total spent, Balance due
 - Recent orders ListRows
-- StitchDesk Social / account-link panel
+- Fashionista Social / account-link panel
 - Privacy copy on contact import remains exact:
   “We only read the single contact you select. Your contacts are never uploaded or shared.”
 
 ### Feed
 
-- Script **StitchDesk** wordmark header (no Following/Suggested segmented control on feed; discovery is `/explore`).
+- Script **Fashionista** wordmark header (no Following/Suggested segmented control on feed; discovery is `/explore`).
 - Post cards: full-bleed 1:1 media, icon action row, caption, like/comment/repost counts, author row
 - Empty following: terracotta empty state + CTA to Explore, not a dead end
 

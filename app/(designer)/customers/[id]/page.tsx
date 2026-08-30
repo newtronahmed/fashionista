@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DeleteCustomerDialog } from "@/components/customers/delete-customer-dialog";
-import { StitchDeskSocialPanel } from "@/components/customers/stitchdesk-social-panel";
+import { FashionistaSocialPanel } from "@/components/customers/fashionista-social-panel";
 import { Button } from "@/components/ui/button";
 import { AppHeader } from "@/components/ui/app-header";
 import { ListRow } from "@/components/ui/list-row";
@@ -39,7 +39,7 @@ export default async function CustomerDetailPage({
           <a
             href={buildWhatsAppLink(
               customer.phoneE164,
-              `Hi ${customer.fullName}, this is a message from StitchDesk.`,
+              `Hi ${customer.fullName}, this is a message from Fashionista.`,
             )}
             target="_blank"
             rel="noreferrer"
@@ -78,7 +78,7 @@ export default async function CustomerDetailPage({
         ))}
         {!recentOrders.length ? <p className="muted">No orders yet.</p> : null}
       </section>
-      <StitchDeskSocialPanel
+      <FashionistaSocialPanel
         customerId={customer.id}
         linkedUserId={customer.linkedUserId}
       />

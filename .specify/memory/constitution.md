@@ -8,12 +8,12 @@ Sync Impact Report
 - Follow-up TODOs: None
 -->
 
-# StitchDesk Constitution
+# Fashionista Constitution
 
 ## Core Principles
 
 ### I. Mobile-First PWA Delivery
-StitchDesk MUST ship as a Next.js Progressive Web App optimized for
+Fashionista MUST ship as a Next.js Progressive Web App optimized for
 phone-first use on iOS and Android, with a responsive web companion for
 larger screens. Touch targets, thumb-reach navigation, one-handed flows,
 and installability (manifest, service worker, home-screen install) are
@@ -30,7 +30,7 @@ delivery fast while meeting the PRD’s mobile-first mandate.
 Measurement data, contact import, and account linking MUST follow
 explicit consent and data minimization. Contact import MUST read only
 the contact the user selects; contacts MUST never be bulk-uploaded or
-shared. Measurement sharing MUST require linked StitchDesk accounts and
+shared. Measurement sharing MUST require linked Fashionista accounts and
 explicit permission from the measurement owner. Auth defaults to phone
 number + OTP (with +233 and international formats) as the account identity;
 OTP MAY be delivered by email (e.g. Resend) while phone remains primary.
@@ -49,7 +49,7 @@ flows. Features that increase admin friction (extra confirmations,
 multi-step forms without progressive disclosure, or dashboard clutter
 on primary paths) MUST be rejected or redesigned.
 
-Rationale: StitchDesk replaces notebooks, WhatsApp threads, and
+Rationale: Fashionista replaces notebooks, WhatsApp threads, and
 spreadsheets; daily active use depends on faster updates than those
 tools.
 

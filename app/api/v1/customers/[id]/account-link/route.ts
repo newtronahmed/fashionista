@@ -6,7 +6,7 @@ import { activateAccountLink } from "@/lib/db/queries/measurements";
 const schema = z.object({ customerUserId: z.string().uuid() });
 type RouteContext = { params: Promise<{ id: string }> };
 
-/** Activates a phone-matched StitchDesk account link. */
+/** Activates a phone-matched Fashionista account link. */
 export async function POST(request: Request, { params }: RouteContext) {
   try {
     const designer = await requireRole("designer");

@@ -19,7 +19,7 @@ const envSchema = z
     NEXT_PUBLIC_OTP_DELIVERY: z.enum(["email", "log"]).optional(),
     VAPID_PUBLIC_KEY: optionalNonEmpty,
     VAPID_PRIVATE_KEY: optionalNonEmpty,
-    VAPID_SUBJECT: z.string().default("mailto:ops@stitchdesk.local"),
+    VAPID_SUBJECT: z.string().default("mailto:ops@fashionista.local"),
     NEXT_PUBLIC_APP_URL: z.string().url().optional(),
     /** Optional for AWS (SDK derives host from region). Required for MinIO/R2/Spaces. */
     S3_ENDPOINT: optionalNonEmpty,

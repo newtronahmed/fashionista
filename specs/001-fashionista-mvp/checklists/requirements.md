@@ -1,4 +1,4 @@
-# Specification Quality Checklist: StitchDesk MVP Platform
+# Specification Quality Checklist: Fashionista MVP Platform
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-08-16

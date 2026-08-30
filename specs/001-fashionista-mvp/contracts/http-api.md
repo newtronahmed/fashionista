@@ -1,4 +1,4 @@
-# StitchDesk HTTP API Contract (MVP)
+# Fashionista HTTP API Contract (MVP)
 
 **Base path**: `/api/v1`  
 **Auth**: Session cookie after OTP verify (`Sd-Session`)  
@@ -80,14 +80,14 @@ Optional `email` may be stored on the user when unset (unique constraint applies
 ```
 
 ### GET /customers/{id}
-**200**: CustomerDetail including `totals: { totalOrders, totalSpentMinor, balanceDueMinor }`, `recentOrders`, `linkedUser`, `stitchDeskAccount: { found, userId? }`
+**200**: CustomerDetail including `totals: { totalOrders, totalSpentMinor, balanceDueMinor }`, `recentOrders`, `linkedUser`, `fashionistaAccount: { found, userId? }`
 
 ### PATCH /customers/{id}
 ### DELETE /customers/{id}
 Soft-delete; **409** if business rule blocks (document: soft-delete always allowed, lists hide)
 
 ### POST /customers/{id}/account-link/check
-Lookup StitchDesk user by customer phone.
+Lookup Fashionista user by customer phone.
 
 **200**: `{ "found": true, "userId": "...", "displayName": "..." }` | `{ "found": false }`
 

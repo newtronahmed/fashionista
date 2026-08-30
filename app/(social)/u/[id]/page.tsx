@@ -33,7 +33,7 @@ export default async function ProfilePage({
     viewer.id === profileId ? await listLikedPosts(viewer.id, profileId) : [];
 
   const displayName =
-    profile.profile.displayName ?? profile.profile.businessName ?? "StitchDesk user";
+    profile.profile.displayName ?? profile.profile.businessName ?? "Fashionista user";
   const handle = (profile.profile.businessName ?? profile.profile.displayName ?? "user")
     .toLowerCase()
     .replace(/\s+/g, "");

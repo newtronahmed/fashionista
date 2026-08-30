@@ -1,6 +1,6 @@
 # Offline Sync Contract
 
-**Feature**: `001-stitchdesk-mvp`  
+**Feature**: `001-fashionista-mvp`  
 **Related**: [http-api.md](./http-api.md) `POST /sync/mutations`, [data-model.md](../data-model.md)
 
 ## Client responsibilities
