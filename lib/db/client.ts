@@ -15,14 +15,20 @@ const globalDatabase = globalThis as unknown as {
   sql?: ReturnType<typeof postgres>;
 };
 
+/** Vercel lambdas must not open a 10-connection pool per isolate. */
+const isServerless = Boolean(process.env.VERCEL);
+
 const sql =
   globalDatabase.sql ??
   postgres(getServerEnv().DATABASE_URL, {
-    max: process.env.NODE_ENV === "production" ? 10 : 1,
+    max: isServerless ? 1 : process.env.NODE_ENV === "production" ? 10 : 1,
     prepare: false,
+    idle_timeout: 20,
+    connect_timeout: 10,
   });
 
-if (process.env.NODE_ENV !== "production") globalDatabase.sql = sql;
+// Reuse across hot reload and warm Vercel isolates.
+globalDatabase.sql = sql;
 
 export const db = drizzle(sql, {
   schema: {

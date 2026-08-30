@@ -8,7 +8,7 @@ test.describe("designer core smoke", () => {
   test("landing and sign-in shell render", async ({ page }) => {
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: /Manage Your Tailoring & Boutique Business with Ease/i }),
+      page.getByRole("heading", { name: /Custom orders, without the notebook pile/i }),
     ).toBeVisible();
     await page.getByRole("link", { name: "Log in" }).first().click();
     await expect(page).toHaveURL(/sign-in/);

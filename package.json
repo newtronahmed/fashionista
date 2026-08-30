@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Mobile-first business operations PWA for fashion designers",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

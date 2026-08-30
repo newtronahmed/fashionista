@@ -4,7 +4,7 @@ import { site } from "@/lib/marketing/content";
 
 export const metadata: Metadata = {
   title: "Help Center",
-  description: "Get help with StitchDesk accounts, orders, and billing questions.",
+  description: "Get help with StitchDesk accounts, orders, and measurement sharing.",
 };
 
 /** Help Center placeholder with a path to human support. */
@@ -14,7 +14,7 @@ export default function HelpPage() {
       <p className="mkt-eyebrow">Resources</p>
       <h1>Help Center</h1>
       <p>
-        Guides are on the way. For now, write to{" "}
+        Written guides are not up yet. For sign-in, orders, or measurement sharing, write to{" "}
         <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> or visit{" "}
         <Link href="/contact">Contact</Link>.
       </p>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Stories and updates from StitchDesk for tailors and boutique owners.",
+  description: "Notes from StitchDesk for tailors and made-to-order designers.",
 };
 
 /** Placeholder blog listing until an editorial CMS exists. */
@@ -11,7 +11,7 @@ export default function BlogPage() {
     <article className="mkt-wrap mkt-inner">
       <p className="mkt-eyebrow">Resources</p>
       <h1>Blog</h1>
-      <p>No posts yet. Check back soon for atelier tips, product updates, and customer stories.</p>
+      <p>No posts yet. Check back for fitting-room notes and product updates.</p>
     </article>
   );
 }

@@ -1,11 +1,10 @@
 import type {
+  AccessItem,
   FeatureCard,
   HeroContent,
   HowItWorksStep,
   MarketingSite,
   NavItem,
-  Plan,
-  PlanCapability,
   SocialLink,
   Testimonial,
 } from "@/lib/marketing/types";
@@ -15,40 +14,42 @@ export const site: MarketingSite = {
   wordmarkLead: "Stitch",
   wordmarkAccent: "Desk",
   tagline:
-    "The complete business management solution for tailors and boutique owners. Simplify your operations and grow your business.",
+    "A phone-first studio for tailors and made-to-order designers: customers, measurements, orders, payments, and a feed of the work.",
   supportEmail: "support@stitchdesk.in",
   supportPhone: "+91 99941 64140",
-  seoTitle: "StitchDesk — Tailoring & Boutique Business Software",
+  seoTitle: "StitchDesk — Measurements, orders, and work for tailors",
   seoDescription:
-    "The all-in-one solution for tailors and boutique owners. From measurements to invoicing, manage your entire business from a single, beautiful dashboard.",
-  pricingEyebrow: "Pricing",
-  pricingHeadline: "Simple, Transparent Pricing",
-  pricingSubtext: "Get started today, no credit card required",
-  pricingFootnote: "All plans include full access to every feature during the 30-day trial.",
-  comparePhoneLead: "Every plan includes",
+    "Track measurements, custom orders, and payments. Share fittings with people you trust, and post finished work. Sign in with your phone.",
+  pricingEyebrow: "Get started",
+  pricingHeadline: "Free during early access",
+  pricingSubtext: "No paid plans yet. Sign in with your phone and use the tools that are live.",
+  pricingFootnote:
+    "There is no trial clock and no checkout. When paid plans exist, this page will say so.",
+  includedLead: "Live in the app",
+  comingLaterLead: "Not built yet",
   featuresEyebrow: "Features",
-  featuresHeadline: "Everything You Need to Run Your Business",
-  featuresSubtext: "Powerful tools designed specifically for tailors and boutique owners",
-  howEyebrow: "How it Works",
-  howHeadline: "Get Started in 4 Simple Steps",
-  howSubtext: "From signup to success — we've streamlined every step of the process.",
-  testimonialsEyebrow: "Testimonials",
-  testimonialsHeadline: "Loved by Tailors & Boutique Owners",
-  testimonialsSubtext: "See what our customers have to say about their experience",
+  featuresHeadline: "What you can do today",
+  featuresSubtext: "Built for made-to-order work, not a boutique till or stock room.",
+  howEyebrow: "How it works",
+  howHeadline: "From a new number to a finished piece",
+  howSubtext: "Designer or customer — same sign-in, different home.",
+  testimonialsEyebrow: "From the bench",
+  testimonialsHeadline: "How the days are supposed to feel",
+  testimonialsSubtext: "Short samples of the jobs StitchDesk is built for.",
   testimonialsDisclaimer:
     "Sample quotes for layout — not independently verified customer reviews.",
 };
 
 export const navItems: NavItem[] = [
   { id: "features", label: "Features", href: "/#features", placement: "header" },
-  { id: "solutions", label: "Solutions", href: "/#how-it-works", placement: "header" },
-  { id: "testimonials", label: "Testimonials", href: "/#testimonials", placement: "header" },
-  { id: "pricing", label: "Pricing", href: "/#pricing", placement: "header" },
+  { id: "solutions", label: "How it works", href: "/#how-it-works", placement: "header" },
+  { id: "testimonials", label: "Stories", href: "/#testimonials", placement: "header" },
+  { id: "pricing", label: "Get started", href: "/#pricing", placement: "header" },
   { id: "track", label: "Track your order", href: "/track", placement: "header" },
   { id: "blog", label: "Blog", href: "/blog", placement: "header" },
   { id: "ql-features", label: "Features", href: "/#features", placement: "footerQuick" },
-  { id: "ql-pricing", label: "Pricing", href: "/#pricing", placement: "footerQuick" },
-  { id: "ql-testimonials", label: "Testimonials", href: "/#testimonials", placement: "footerQuick" },
+  { id: "ql-pricing", label: "Get started", href: "/#pricing", placement: "footerQuick" },
+  { id: "ql-testimonials", label: "Stories", href: "/#testimonials", placement: "footerQuick" },
   { id: "ql-about", label: "About Us", href: "/about", placement: "footerQuick" },
   { id: "ql-contact", label: "Contact", href: "/contact", placement: "footerQuick" },
   { id: "res-help", label: "Help Center", href: "/help", placement: "footerResources" },
@@ -57,12 +58,12 @@ export const navItems: NavItem[] = [
 ];
 
 export const hero: HeroContent = {
-  eyebrow: "🧵 Built for Tailors & Boutiques",
-  headline: "Manage Your Tailoring & Boutique Business with Ease",
+  eyebrow: "For tailors and made-to-order designers",
+  headline: "Custom orders, without the notebook pile",
   subheading: site.seoDescription,
-  primaryCta: { label: "Log in", href: "/sign-in" },
+  primaryCta: { label: "Get started", href: "/sign-in" },
   secondaryCta: { label: "See how it works", href: "/#how-it-works" },
-  trustItems: ["30-day free trial", "No credit card required", "Cancel anytime"],
+  trustItems: ["Sign in with your phone", "No credit card", "Works when the signal drops"],
 };
 
 export const features: FeatureCard[] = [
@@ -70,72 +71,72 @@ export const features: FeatureCard[] = [
     id: "measurements",
     icon: "Ruler",
     title: "Measurements",
-    description: "Store customer measurements digitally with precision and easy access anytime.",
+    description: "Save sets in cm or inches, including your own fields, on the customer or on their account.",
   },
   {
     id: "orders",
     icon: "Package",
-    title: "Order Management",
-    description: "Track orders seamlessly from creation to delivery with real-time updates.",
+    title: "Orders",
+    description: "Move a job from new order through fitting to delivered, one stage at a time.",
   },
   {
-    id: "invoicing",
-    icon: "Receipt",
-    title: "Invoicing",
-    description: "Generate professional invoices instantly and get paid faster.",
+    id: "customers",
+    icon: "Users",
+    title: "Customers",
+    description: "Name, phone, tags, and a call or WhatsApp link from the record. Import one contact when you need it.",
   },
   {
-    id: "pos",
-    icon: "CreditCard",
-    title: "POS System",
-    description: "In-store sales made simple with our intuitive point of sale system.",
+    id: "payments",
+    icon: "Banknote",
+    title: "Payments",
+    description: "Record cash or mobile money. See what is left to collect and a simple profit figure on the order.",
   },
   {
-    id: "tailoring-inventory",
-    icon: "Boxes",
-    title: "Tailoring Inventory",
-    description: "Track materials and supplies with automated low-stock alerts.",
+    id: "sharing",
+    icon: "Share2",
+    title: "Measurement sharing",
+    description: "Request a set only after both of you have StitchDesk accounts and the customer agrees.",
   },
   {
-    id: "products",
-    icon: "ShoppingBag",
-    title: "Product Management",
-    description: "Manage your boutique catalog with beautiful product displays.",
-  },
-  {
-    id: "stock",
-    icon: "BarChart3",
-    title: "Stock Management",
-    description: "Real-time stock monitoring with detailed analytics and reports.",
-  },
-  {
-    id: "gallery",
+    id: "social",
     icon: "Image",
-    title: "Gallery",
-    description: "Showcase your beautiful work and attract new customers.",
+    title: "Show the work",
+    description: "Post finished pieces, follow other makers, and explore. Like, comment, and repost from the feed.",
+  },
+  {
+    id: "reminders",
+    icon: "Bell",
+    title: "Reminders",
+    description: "Due and overdue alerts in the inbox, with optional push on this device.",
+  },
+  {
+    id: "offline",
+    icon: "WifiOff",
+    title: "Works offline",
+    description: "Open recent work and queue a stage or payment update until you are back online.",
   },
 ];
 
 export const howItWorks: HowItWorksStep[] = [
   {
     index: 1,
-    title: "Sign Up",
-    description: "Create your account in minutes. No credit card required to get started.",
+    title: "Sign in",
+    description: "Enter your phone number, confirm the code, and pick designer or customer.",
   },
   {
     index: 2,
-    title: "Set Up Shop",
-    description: "Add your products, set your pricing, and personalize your boutique profile.",
+    title: "Add people",
+    description: "Save a customer, or import the one contact you select. Contacts are not uploaded in bulk.",
   },
   {
     index: 3,
-    title: "Take Orders",
-    description: "Capture measurements and manage every customer request effortlessly.",
+    title: "Run the order",
+    description: "Attach measurements, tap through production stages, and record payments as they come in.",
   },
   {
     index: 4,
-    title: "Grow Business",
-    description: "Track revenue, view analytics, and scale your tailoring business.",
+    title: "Show the work",
+    description: "Post a photo when a piece is ready. Customers can follow you and share measurements when you ask.",
   },
 ];
 
@@ -143,84 +144,48 @@ export const testimonials: Testimonial[] = [
   {
     id: "radha",
     emoji: "😊",
-    quote: "The application is fantastic",
+    quote: "I open a customer and see the stage without digging through WhatsApp.",
     name: "Radha",
-    business: "Tailoring & Boutique",
+    business: "Tailoring",
     location: "Madurai",
   },
   {
     id: "kwame",
     emoji: "🪡",
-    quote: "Orders, fittings, and invoices finally live in one calm place.",
+    quote: "Fittings and what they still owe sit on the same screen.",
     name: "Kwame Mensah",
     business: "Atelier Menswear",
     location: "Accra",
   },
   {
-    id: "priya",
+    id: "ama",
     emoji: "✂️",
-    quote: "Stock alerts keep my boutique shelves honest — no more surprise shortages.",
-    name: "Priya Nair",
-    business: "Silk & Thread",
-    location: "Coimbatore",
+    quote: "I sent my measurements once. My tailor asked when they needed a new set.",
+    name: "Ama Boateng",
+    business: "Customer",
+    location: "Kumasi",
   },
 ];
 
-export const plans: Plan[] = [
-  {
-    id: "basic-tailoring",
-    name: "Basic Tailoring",
-    monthlyInr: 499,
-    popular: false,
-    ctaLabel: "Choose",
-    ctaHref: "/sign-in",
-  },
-  {
-    id: "basic-boutique",
-    name: "Basic Boutique",
-    monthlyInr: 699,
-    popular: false,
-    ctaLabel: "Choose",
-    ctaHref: "/sign-in",
-  },
-  {
-    id: "standard",
-    name: "Standard",
-    monthlyInr: 999,
-    popular: true,
-    ctaLabel: "Choose",
-    ctaHref: "/sign-in",
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    monthlyInr: 1499,
-    popular: false,
-    ctaLabel: "Choose",
-    ctaHref: "/sign-in",
-  },
+export const includedNow: AccessItem[] = [
+  { id: "studio", label: "Studio glance (overdue orders and outstanding)" },
+  { id: "customers", label: "Customers and contact import" },
+  { id: "measurements", label: "Measurements and linked-account sharing" },
+  { id: "orders", label: "Orders with seven production stages" },
+  { id: "payments", label: "Payment history (cash and mobile money)" },
+  { id: "reminders", label: "Due reminders and optional push" },
+  { id: "social", label: "Feed, explore, follow, likes, and comments" },
+  { id: "offline", label: "Offline viewing and queued updates" },
 ];
 
-const allIncluded = {
-  "basic-tailoring": true,
-  "basic-boutique": true,
-  standard: true,
-  pro: true,
-} as const;
-
-export const capabilities: PlanCapability[] = [
-  { id: "dashboard", label: "Dashboard", included: allIncluded },
-  { id: "measurements", label: "Measurements", included: allIncluded },
-  { id: "customers", label: "Customers", included: allIncluded },
-  { id: "orders", label: "Orders", included: allIncluded },
-  { id: "invoice", label: "Invoice", included: allIncluded },
-  { id: "pos", label: "POS", included: allIncluded },
-  { id: "tailoring-inventory", label: "Tailoring Inventory", included: allIncluded },
-  { id: "boutique", label: "Boutique (Products)", included: allIncluded },
-  { id: "reminders", label: "Reminders", included: allIncluded },
-  { id: "payroll", label: "Payroll", included: allIncluded },
-  { id: "expense", label: "Expense Tracker", included: allIncluded },
-  { id: "gallery", label: "Gallery", included: allIncluded },
+export const comingLater: AccessItem[] = [
+  { id: "invoices", label: "Invoice PDFs and send-to-customer" },
+  { id: "pos", label: "In-store POS / till" },
+  { id: "inventory", label: "Fabric and supply inventory" },
+  { id: "stock", label: "Boutique stock counts and low-stock alerts" },
+  { id: "catalog", label: "Public product catalog" },
+  { id: "payroll", label: "Payroll" },
+  { id: "expenses", label: "Shop expense ledger" },
 ];
 
 export const socialLinks: SocialLink[] = [
@@ -229,28 +194,17 @@ export const socialLinks: SocialLink[] = [
   { network: "whatsapp", href: null, label: "WhatsApp (profile coming soon)" },
 ];
 
-/**
- * Yearly display amount: ten months of the monthly price (two months free).
- */
-export function yearlyInr(monthlyInr: number): number {
-  return monthlyInr * 10;
-}
-
-/**
- * Formats a rupee amount with Indian digit grouping.
- */
-export function formatInr(amount: number): string {
-  return `₹${amount.toLocaleString("en-IN")}`;
-}
-
+/** Header nav items for the sticky marketing bar and drawer. */
 export function headerNav(): NavItem[] {
   return navItems.filter((item) => item.placement === "header");
 }
 
+/** Footer column: in-page and about/contact shortcuts. */
 export function footerQuickLinks(): NavItem[] {
   return navItems.filter((item) => item.placement === "footerQuick");
 }
 
+/** Footer column: help, blog, and contact. */
 export function footerResourceLinks(): NavItem[] {
   return navItems.filter((item) => item.placement === "footerResources");
 }

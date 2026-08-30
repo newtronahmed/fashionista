@@ -24,12 +24,12 @@ export type HeroContent = {
 export type FeatureIconName =
   | "Ruler"
   | "Package"
-  | "Receipt"
-  | "CreditCard"
-  | "Boxes"
-  | "ShoppingBag"
-  | "BarChart3"
-  | "Image";
+  | "Users"
+  | "Banknote"
+  | "Share2"
+  | "Image"
+  | "Bell"
+  | "WifiOff";
 
 export type FeatureCard = {
   id: string;
@@ -53,21 +53,9 @@ export type Testimonial = {
   location: string;
 };
 
-export type PlanId = "basic-tailoring" | "basic-boutique" | "standard" | "pro";
-
-export type Plan = {
-  id: PlanId;
-  name: string;
-  monthlyInr: number;
-  popular: boolean;
-  ctaLabel: string;
-  ctaHref: "/sign-in";
-};
-
-export type PlanCapability = {
+export type AccessItem = {
   id: string;
   label: string;
-  included: Record<PlanId, boolean>;
 };
 
 export type SocialNetwork = "instagram" | "facebook" | "whatsapp";
@@ -93,8 +81,8 @@ export type MarketingSite = {
   pricingHeadline: string;
   pricingSubtext: string;
   pricingFootnote: string;
-  /** Phone-first comparison lead — used instead of the wide table. */
-  comparePhoneLead: string;
+  includedLead: string;
+  comingLaterLead: string;
   featuresEyebrow: string;
   featuresHeadline: string;
   featuresSubtext: string;

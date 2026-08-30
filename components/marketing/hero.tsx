@@ -15,7 +15,7 @@ export function Hero() {
           <p className="mkt-hero__sub">{hero.subheading}</p>
           <div className="mkt-hero__ctas">
             <MarketingButton asChild variant="primary">
-              <Link href={hero.primaryCta.href} aria-label="Log in to StitchDesk">
+              <Link href={hero.primaryCta.href} aria-label="Get started with StitchDesk">
                 {hero.primaryCta.label}
               </Link>
             </MarketingButton>

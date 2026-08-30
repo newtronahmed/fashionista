@@ -1,12 +1,12 @@
 import {
-  BarChart3,
-  Boxes,
-  CreditCard,
+  Banknote,
+  Bell,
   Image as ImageIcon,
   Package,
-  Receipt,
   Ruler,
-  ShoppingBag,
+  Share2,
+  Users,
+  WifiOff,
   type LucideIcon,
 } from "lucide-react";
 import { MarketingReveal } from "@/components/marketing/reveal";
@@ -16,15 +16,15 @@ import type { FeatureIconName } from "@/lib/marketing/types";
 const icons: Record<FeatureIconName, LucideIcon> = {
   Ruler,
   Package,
-  Receipt,
-  CreditCard,
-  Boxes,
-  ShoppingBag,
-  BarChart3,
+  Users,
+  Banknote,
+  Share2,
   Image: ImageIcon,
+  Bell,
+  WifiOff,
 };
 
-/** Eight-feature grid with Lucide icons and hover lift. */
+/** Eight-feature grid for tools that ship in the authenticated app. */
 export function Features() {
   return (
     <section id="features" className="mkt-section">

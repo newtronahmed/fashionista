@@ -14,9 +14,9 @@ export default function AboutPage() {
       <h1>About Us</h1>
       <p>{site.tagline}</p>
       <p>
-        We build tools for tailors and boutique owners who still run the shop from notebooks,
-        WhatsApp threads, and memory. StitchDesk keeps measurements, orders, and invoices in one
-        calm dashboard.
+        We build for tailors and designers who still run the shop from notebooks, WhatsApp
+        threads, and memory. StitchDesk keeps customers, measurements, orders, and payments on
+        the phone, and gives makers a feed to show the work.
       </p>
     </article>
   );

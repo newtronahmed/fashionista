@@ -1,7 +1,7 @@
 type AvatarProps = {
   name: string;
   src?: string | null;
-  size?: 32 | 40 | 56 | 80;
+  size?: 28 | 32 | 40 | 56 | 80;
   className?: string;
 };
 

@@ -9,6 +9,7 @@ test-results/
 *.tsbuildinfo
 .env*
 !.env.example
+.vercel/
 .DS_Store
 Thumbs.db
 *.tmp

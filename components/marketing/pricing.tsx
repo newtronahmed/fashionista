@@ -1,54 +1,11 @@
-"use client";
-
 import Link from "next/link";
-import { Check } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import { Check, Clock } from "lucide-react";
 import { MarketingButton } from "@/components/marketing/button";
 import { MarketingReveal } from "@/components/marketing/reveal";
-import { capabilities, formatInr, plans, site, yearlyInr } from "@/lib/marketing/content";
+import { comingLater, hero, includedNow, site } from "@/lib/marketing/content";
 
-type BillingPeriod = "monthly" | "yearly";
-
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeToReducedMotion(onChange: () => void): () => void {
-  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
-  mql.addEventListener("change", onChange);
-  return () => mql.removeEventListener("change", onChange);
-}
-
-function getReducedMotionSnapshot(): boolean {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
-
-function getReducedMotionServerSnapshot(): boolean {
-  return false;
-}
-
-/** Tracks prefers-reduced-motion as a live external store. */
-function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribeToReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot,
-  );
-}
-
-/** Four-plan pricing with monthly/yearly toggle, Popular highlight, and comparison table. */
+/** Early-access section: live tools versus work that is not built yet. */
 export function Pricing() {
-  const [period, setPeriod] = useState<BillingPeriod>("monthly");
-  const [animating, setAnimating] = useState(false);
-  const reduceMotion = usePrefersReducedMotion();
-
-  function selectPeriod(next: BillingPeriod) {
-    if (next === period) return;
-    setPeriod(next);
-    if (!reduceMotion) {
-      setAnimating(true);
-      window.setTimeout(() => setAnimating(false), 280);
-    }
-  }
-
   return (
     <section id="pricing" className="mkt-section">
       <div className="mkt-wrap">
@@ -58,97 +15,44 @@ export function Pricing() {
           <p className="mkt-lede">{site.pricingSubtext}</p>
         </MarketingReveal>
 
-        <div className="mkt-center">
-          <div className="mkt-toggle" role="group" aria-label="Billing period">
-            <button
-              type="button"
-              aria-pressed={period === "monthly"}
-              onClick={() => selectPeriod("monthly")}
-            >
-              Monthly
-            </button>
-            <button
-              type="button"
-              aria-pressed={period === "yearly"}
-              onClick={() => selectPeriod("yearly")}
-            >
-              Yearly
-            </button>
-          </div>
-        </div>
-
         <MarketingReveal>
-          <div className="mkt-plans">
-            {plans.map((plan) => {
-              const amount = period === "yearly" ? yearlyInr(plan.monthlyInr) : plan.monthlyInr;
-              return (
-                <article
-                  key={plan.id}
-                  className={`mkt-plan ${plan.popular ? "mkt-plan--popular" : ""}`}
-                >
-                  {plan.popular ? <span className="mkt-badge">Popular</span> : null}
-                  <h3>{plan.name}</h3>
-                  <p className={`mkt-price ${animating && !reduceMotion ? "is-animating" : ""}`}>
-                    {formatInr(amount)}
-                    <small>/{period === "yearly" ? "year" : "month"}</small>
-                  </p>
-                  {period === "yearly" ? (
-                    <p className="meta">Billed annually · two months free</p>
-                  ) : null}
-                  <MarketingButton asChild variant={plan.popular ? "primary" : "outline"}>
-                    <Link href={plan.ctaHref}>{plan.ctaLabel}</Link>
-                  </MarketingButton>
-                </article>
-              );
-            })}
-          </div>
+          <article className="mkt-plan mkt-plan--popular mkt-plan--access">
+            <span className="mkt-badge">Early access</span>
+            <h3>StitchDesk</h3>
+            <p className="mkt-price">
+              Free
+              <small>for now</small>
+            </p>
+            <p className="meta">Phone sign-in. No card. No plan picker.</p>
+            <MarketingButton asChild variant="primary">
+              <Link href={hero.primaryCta.href}>{hero.primaryCta.label}</Link>
+            </MarketingButton>
+          </article>
         </MarketingReveal>
 
-        <div className="mkt-compare-phone">
-          <p className="mkt-compare-phone__lead">{site.comparePhoneLead}</p>
-          <ul>
-            {capabilities.map((row) => (
-              <li key={row.id}>
-                <Check size={18} className="mkt-check" aria-hidden />
-                {row.label}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mkt-table-wrap">
-          <table className="mkt-table">
-            <caption className="sr-only">Plan feature comparison</caption>
-            <thead>
-              <tr>
-                <th scope="col">Feature</th>
-                {plans.map((plan) => (
-                  <th key={plan.id} scope="col">
-                    {plan.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {capabilities.map((row) => (
-                <tr key={row.id}>
-                  <th scope="row">{row.label}</th>
-                  {plans.map((plan) => (
-                    <td key={plan.id}>
-                      {row.included[plan.id] ? (
-                        <>
-                          <Check size={18} className="mkt-check" aria-hidden />
-                          <span className="sr-only">Included</span>
-                        </>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                  ))}
-                </tr>
+        <div className="mkt-access">
+          <div className="mkt-access__col">
+            <p className="mkt-compare-phone__lead">{site.includedLead}</p>
+            <ul>
+              {includedNow.map((row) => (
+                <li key={row.id}>
+                  <Check size={18} className="mkt-check" aria-hidden />
+                  {row.label}
+                </li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+          </div>
+          <div className="mkt-access__col mkt-access__col--later">
+            <p className="mkt-compare-phone__lead">{site.comingLaterLead}</p>
+            <ul>
+              {comingLater.map((row) => (
+                <li key={row.id}>
+                  <Clock size={18} aria-hidden />
+                  {row.label}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <p className="mkt-footnote">{site.pricingFootnote}</p>
       </div>

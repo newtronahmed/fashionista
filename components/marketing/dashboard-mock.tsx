@@ -1,4 +1,4 @@
-/** Stylized product chrome — not a real screenshot. */
+/** Stylized Studio chrome — not a real screenshot. */
 export function DashboardMock() {
   return (
     <div className="mkt-chrome" aria-hidden="true">
@@ -29,8 +29,8 @@ export function DashboardMock() {
               <strong>6</strong>
             </div>
             <div>
-              <span className="meta">Paid</span>
-              <strong>₹18k</strong>
+              <span className="meta">Outstanding</span>
+              <strong>GH¢1.8k</strong>
             </div>
           </div>
           <div className="mkt-row" />

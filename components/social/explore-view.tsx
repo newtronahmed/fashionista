@@ -103,15 +103,15 @@ export function ExploreView({ q, filter, people, grid, hashtags }: ExploreViewPr
       ) : null}
 
       {people.length > 0 ? (
-        <section className="stack">
+        <section className="stack" style={{ gap: "0.5rem" }}>
           <h2 className="subtitle">People</h2>
           {people.map((person) => (
-            <div key={person.id} className="list-row">
+            <div key={person.id} className="explore-person">
               <Avatar
                 name={person.displayName ?? person.businessName ?? "User"}
                 size={40}
               />
-              <div className="list-row__body">
+              <div className="explore-person__body">
                 <Link href={`/u/${person.id}`}>
                   <strong>{person.displayName ?? "StitchDesk user"}</strong>
                 </Link>
@@ -125,8 +125,8 @@ export function ExploreView({ q, filter, people, grid, hashtags }: ExploreViewPr
         </section>
       ) : null}
 
-      <section className="stack">
-        <h2 className="subtitle">Explore</h2>
+      <section className="stack" style={{ gap: "0.5rem" }}>
+        <h2 className="subtitle">{grid.length ? "Photos" : "Explore"}</h2>
         {grid.length ? (
           <div className="explore-grid">
             {grid.map((post) => {

@@ -13,13 +13,13 @@ export default function TermsPage() {
       <p className="mkt-eyebrow">Legal</p>
       <h1>Terms</h1>
       <p>
-        StitchDesk is provided for tailors and boutique owners to manage customers, orders, and
-        related records. Marketing prices are displayed in Indian rupees; in-app operations may use
-        other currencies depending on your workspace.
+        StitchDesk is for tailors, made-to-order designers, and their customers to keep
+        measurements, orders, payments, and related records. Early access is free. Paid plans
+        are not offered yet.
       </p>
       <p>
-        A 30-day trial includes full listed features. Paid plans begin after you choose one inside
-        your account. Contact {site.supportEmail} for questions about these terms.
+        Workspace money inside the app may use GH¢ or another currency you set. Contact{" "}
+        {site.supportEmail} if you have questions about these terms.
       </p>
     </article>
   );

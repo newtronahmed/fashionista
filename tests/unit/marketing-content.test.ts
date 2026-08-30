@@ -1,56 +1,48 @@
 import { describe, expect, it } from "vitest";
 import {
+  comingLater,
   features,
-  formatInr,
   hero,
   howItWorks,
-  plans,
+  includedNow,
   site,
   testimonials,
-  yearlyInr,
 } from "@/lib/marketing/content";
 
-describe("yearlyInr", () => {
-  it("returns ten times the monthly price", () => {
-    expect(yearlyInr(499)).toBe(4990);
-    expect(yearlyInr(1499)).toBe(14990);
-  });
-});
-
 describe("marketing copy", () => {
-  it("keeps the required hero strings", () => {
-    expect(hero.eyebrow).toBe("🧵 Built for Tailors & Boutiques");
-    expect(hero.headline).toBe("Manage Your Tailoring & Boutique Business with Ease");
+  it("describes the shipped atelier product, not a boutique ERP", () => {
+    expect(hero.eyebrow).toBe("For tailors and made-to-order designers");
+    expect(hero.headline).toBe("Custom orders, without the notebook pile");
     expect(hero.subheading).toBe(site.seoDescription);
     expect(hero.trustItems).toEqual([
-      "30-day free trial",
-      "No credit card required",
-      "Cancel anytime",
+      "Sign in with your phone",
+      "No credit card",
+      "Works when the signal drops",
     ]);
+    expect(site.seoDescription.toLowerCase()).not.toMatch(/\binvoice|\bpos\b|payroll|inventory/);
   });
 
-  it("keeps plan names, monthly amounts, and the trial footnote", () => {
-    expect(plans.map((plan) => [plan.name, plan.monthlyInr])).toEqual([
-      ["Basic Tailoring", 499],
-      ["Basic Boutique", 699],
-      ["Standard", 999],
-      ["Pro", 1499],
-    ]);
-    expect(plans.find((plan) => plan.popular)?.id).toBe("standard");
-    expect(site.pricingFootnote).toBe(
-      "All plans include full access to every feature during the 30-day trial.",
+  it("does not advertise paid plans or a trial", () => {
+    expect(site.pricingHeadline).toBe("Free during early access");
+    expect(site.pricingFootnote).toMatch(/no checkout/i);
+    expect(site.includedLead).toBe("Live in the app");
+    expect(site.comingLaterLead).toBe("Not built yet");
+    expect(includedNow.some((item) => item.id === "orders")).toBe(true);
+    expect(comingLater.map((item) => item.id)).toEqual(
+      expect.arrayContaining(["pos", "inventory", "payroll"]),
     );
-    expect(formatInr(1499)).toBe("₹1,499");
   });
 
-  it("ships eight features, four steps, and the Radha testimonial", () => {
+  it("ships eight live features, four steps, and the Radha sample", () => {
     expect(features).toHaveLength(8);
+    expect(features.map((item) => item.id)).not.toContain("pos");
     expect(howItWorks).toHaveLength(4);
+    expect(howItWorks[1]?.title).toBe("Add people");
     expect(testimonials.some((item) => item.name === "Radha" && item.location === "Madurai")).toBe(
       true,
     );
+    expect(testimonials.some((item) => /stock alert/i.test(item.quote))).toBe(false);
     expect(site.testimonialsDisclaimer).toMatch(/not independently verified/i);
     expect(site.wordmarkLead + site.wordmarkAccent).toBe(site.brandName);
-    expect(site.comparePhoneLead).toBe("Every plan includes");
   });
 });

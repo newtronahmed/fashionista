@@ -24,7 +24,7 @@ export function MarketingStickyCta() {
   return (
     <div className={`mkt-sticky-cta ${visible ? "is-visible" : ""}`} hidden={!visible}>
       <MarketingButton asChild variant="primary">
-        <Link href={hero.primaryCta.href} aria-label="Log in to StitchDesk">
+        <Link href={hero.primaryCta.href} aria-label="Get started with StitchDesk">
           {hero.primaryCta.label}
         </Link>
       </MarketingButton>

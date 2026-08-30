@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: site.seoDescription,
 };
 
-/** Public conversion landing for tailors and boutique owners. */
+/** Public conversion landing for tailors and made-to-order designers. */
 export default function MarketingLandingPage() {
   return (
     <>
